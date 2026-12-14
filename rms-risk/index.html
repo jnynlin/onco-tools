@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RMS 風險分層時間軸</title>
-<meta name="claude:search" content="橫紋肌肉瘤風險分層與治療時間軸的臨床教學工具，含各方案每幾週一循環、劑量、開始條件與 G-CSF 使用時機。輸入融合狀態、組織型、部位、大小、淋巴結、轉移、IRS 分組與年齡，同時判讀 COG、EpSSG FaR-RMS 與 RMS2005 三套分組並列出每一步的出處，再把對應的治療泳道在同一條週軸上亮起來。像一張可互動的方案流程圖加泳道圖。">
+<meta name="claude:search" content="橫紋肌肉瘤風險分層與治療時間軸的臨床教學工具，含各方案每幾週一循環、循環週曆圖、劑量、開始條件、G-CSF 使用時機與 dactinomycin 缺藥時的替代證據。輸入融合狀態、組織型、部位、大小、淋巴結、轉移、IRS 分組與年齡，同時判讀 COG、EpSSG FaR-RMS 與 RMS2005 三套分組並列出每一步的出處，再把對應的治療泳道在同一條週軸上亮起來。像一張可互動的方案流程圖加泳道圖。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
 <style>
@@ -70,6 +70,19 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 .dt dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 14px;margin:0 0 12px;font-size:15px}
 .dt dt{font-weight:700;color:var(--pt)}.dt dd{margin:0}
 @media(max-width:600px){.dt dl{grid-template-columns:minmax(0,1fr)}.dt dd{margin-bottom:6px}}
+.sg{margin:0 0 16px}.sg figcaption{font-size:14px;color:var(--soft);margin-bottom:6px}.sg figcaption b{color:var(--ink);font-size:16px;margin-right:8px}
+.sg-in{min-width:560px}
+.sg-r{display:grid;align-items:center;min-height:34px;border-top:1px solid var(--rule2);position:relative}
+.sg-r>b{grid-column:1;grid-row:1;font-size:14px;font-weight:500;padding:4px 10px 4px 0;line-height:1.3}.sg-r>b small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.sg-r>i{grid-row:1;align-self:stretch;border-left:1px solid var(--rule2)}.sg-r>i.wk{border-left:1px solid var(--rule)}
+.sg-h{min-height:22px;border-top:0;font-size:13px;color:var(--soft)}.sg-h span{grid-row:1}
+.sg-r>em{grid-row:1;justify-self:center;z-index:1}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--pt)}.dot.o{background:transparent;border:2px solid var(--pt)}
+.bar{justify-self:stretch!important;height:12px;border-radius:6px;background:var(--pt);margin:0 3px}
+.gbar{justify-self:stretch!important;font:500 13px/1.25 var(--sans);font-style:normal;color:var(--ink);padding:3px 8px;border-radius:4px;margin:3px 0}
+.gbar.on{background:#F2C94C;color:#3A2E00}.gbar.if{border:2px dashed #C9A227;background:transparent}
+.dt details{margin:6px 0 0}.dt summary,.short summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.short{background:var(--redbg);border:1px solid var(--red);border-radius:6px;padding:4px 16px 10px;margin:0 0 18px}.short summary b{color:var(--red);font-size:17px}.short p{font-size:15px;margin:8px 0}
 .dt .src{font-size:13px;color:var(--soft);margin:8px 0 0}
 .gcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
 @media(max-width:800px){.gcmp{grid-template-columns:minmax(0,1fr)}}
@@ -172,6 +185,10 @@ footer{font-size:13px;color:var(--soft)}
 <h2>療程細節：每幾週一次、何時給 G-CSF</h2>
 <p class="lead">預設顯示目前分組對應的方案；點上方任一泳道可單看該方案。</p>
 <div class="gcmp"><div><b>COG：VAC 後常規給</b><span id="gc1"></span></div><div><b>EpSSG：不常規預防，出事後才加</b><span id="gc2"></span></div></div>
+<details class="short" id="short"><summary><b>Dactinomycin 缺藥時怎麼辦</b>截至 2026-12-14，FDA、ASHP、EMA 與台灣食藥署的公開清單都查無現行缺藥</summary>
+<p>USP 把 dactinomycin 列為兒童腫瘤關鍵藥；該報告統計 19 個這類必要藥中 14 個（74%）自 2016 年以來至少缺過一次（整組統計，未單指 dactinomycin）。院內實際供貨請查衛福部「西藥供應資訊平台」或藥劑部。下表依試驗證據整理，<b>不是</b> COG 或 SIOPE 的官方缺藥建議（查無）。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>情境</th><th>選項</th><th>證據與代價</th></tr></thead><tbody id="shortb"></tbody></table></div>
+<p>原則：先保住沒有替代方案、以治癒為目標的病人（Wilms、低風險 RMS）；有等效選項者（非轉移型可用 VIE）才考慮換方案。</p></details>
 <button type="button" id="dtreset" hidden>回到目前分組</button>
 <div id="dtl"></div>
 </div></section>
@@ -351,7 +368,7 @@ const REFS=[
  ['Hawkins 2018（ARST0531）','30091945','中風險前身'],['Oberoi 2023','37243336','ARST1431 前 12 週'],['Gupta 2024（ARST1431）','38936378','中風險結果、維持'],['Weigel 2016（ARST0431）','26503200','高風險 54 週'],
  ['Hibbitts 2019','31456361','融合狀態取代組織型（提案，非現行規則）'],['Bisogno 2018','29941280','IVA vs IVADo'],['Bisogno 2019','31562043','維持治療'],['Bisogno 2025','40053891','維持 10 年追蹤（摘要層級）'],
  ['Bisogno 2023','36848614','RMS2005 總結果'],['De Salvo 2024','38400828','RMS2005 A–H'],['Chisholm 2024（FaR-RMS）','38473359','FaR-RMS A–H、COG 中風險≈EpSSG 高風險'],
- ['ARST2032','NCT05304585','極低／低風險（試驗中）'],['ARST2031','NCT04994132','高風險（試驗中）'],['ARST0431','NCT00354744','高風險逐週表與 G-CSF 週次'],['FaR-RMS','NCT04625907','EpSSG 現行試驗']];
+ ['ARST2032','NCT05304585','極低／低風險（試驗中）'],['ARST2031','NCT04994132','高風險（試驗中）'],['ARST0431','NCT00354744','高風險逐週表與 G-CSF 週次'],['Crist 2001（IRS-IV）','11408506','VAC＝VAI＝VIE：dactinomycin 缺藥時的替代證據'],['FaR-RMS','NCT04625907','EpSSG 現行試驗']];
 const PRESETS=[
  {n:'膀胱／前列腺：三套分歧',v:{fus:'neg',his:'emb',site:'bp',size:'gt5',age:'6',n:'n0',m:'m0',irs:'3',myod:'wt'}},
  {n:'眼眶 CG III',v:{fus:'neg',his:'emb',site:'orbit',size:'le5',age:'4',n:'n0',m:'m0',irs:'3',myod:'wt'}},
@@ -365,8 +382,37 @@ $('site').innerHTML=Object.entries(SITES).map(([k,s])=>`<option value="${k}">${s
 $('presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" data-i="${i}">${p.n}</button>`).join('');
 const lab={VAC:'VAC',VI:'VI',VA:'VA',IVA:'IVA',IVADo:'IVADo',VDCIE:'VDC/IE',mnt:'維持'};
 function runs(b){const out=[];for(const c of b){const l=out[out.length-1];if(l&&!c.x&&!l.x&&l.r===c.r&&l.u===c.u&&l.e===c.s)l.c.push(c),l.e=c.e;else out.push({r:c.r,u:c.u,s:c.s,e:c.e,x:c.x,c:[c]})}return out}
+// ===== 循環週曆：每列一藥；數字＝給藥日（實心點），'o8'＝部分循環才給（空心點），[a,b]＝連續給藥 =====
+const GSTOP_COG='d2 起（化療後 24 小時）→ ANC ≥ 2,000/µL；下個循環前 ≥ 24 小時停';
+const SCH={
+ vac:{n:'VAC（COG）',len:21,rows:[['Vincristine 1.5 mg/m²（上限 2 mg）',[1,'o8','o15'],'空心＝只在部分循環（前 12 週每週）'],['Dactinomycin 0.05 mg/kg（上限 2.5 mg）',[1]],['Cyclophosphamide 1,200 mg/m²＋mesna',[1]]],g:['on',2,20,GSTOP_COG],next:'cog'},
+ vi:{n:'VI（COG）',len:21,rows:[['Vincristine 1.5 mg/m²',[1,'o8','o15'],'空心＝只在部分循環'],['Irinotecan 50 mg/m²/日（上限 100 mg）',[[1,5]]],['Cefixime 預防腹瀉',[[1,8]],'irinotecan 前 2 天開始，共 10 天']],g:['if',2,20,'常規不給；前一個 VI 後 ANC 恢復延遲 >1 週，之後的 VI 才加'],next:'cog'},
+ vacva:{n:'VA（COG 低風險，wk 13–22）',len:21,rows:[['Vincristine 1.5 mg/m²',[1,8,15],'每週'],['Dactinomycin 0.05 mg/kg',[1]]],g:null,next:'cog'},
+ va2032:{n:'VA（ARST2032 極低風險，試驗中）',len:21,rows:[['Vincristine（依 protocol）',[1,'o8','o15'],'循環 1、3、5、7 加 d8、d15'],['Dactinomycin（依 protocol）',[1]]],g:null,next:'none'},
+ mcog:{n:'維持（COG）',len:28,rows:[['Vinorelbine 25 mg/m² IV',[1,8,15]],['口服 cyclophosphamide 25 mg/m²/日',[[1,28]]]],g:null,next:'cog'},
+ iva:{n:'IVA（EpSSG）',len:21,rows:[['Ifosfamide 3 g/m²/日（3 小時）＋mesna',[[1,2]]],['Vincristine 1.5 mg/m²（上限 2 mg）',[1,'o8','o15'],'空心＝只在第 1–7 週'],['Dactinomycin 1.5 mg/m²（上限 2 mg）',[1],'RT 期間及其後 2 週停（四肢除外）']],g:['if',2,20,'不做初級預防；前一循環危及生命感染或延誤 >1 週後才加，給到 WBC > 1×10⁹/L 連續 3 天'],next:'eu'},
+ ivado:{n:'IVADo（EpSSG，第 1–4 循環）',len:21,rows:[['Ifosfamide 3 g/m²/日＋mesna',[[1,2]]],['Doxorubicin 30 mg/m²/日（4 小時）',[[1,2]]],['Vincristine 1.5 mg/m²',[1,'o8','o15'],'空心＝只在第 1–7 週'],['Dactinomycin 1.5 mg/m²',[1]]],g:['if',2,20,'不做初級預防；條件同 IVA'],next:'eu'},
+ vaA:{n:'VA（EpSSG 低風險 A）',len:21,rows:[['Vincristine 1.5 mg/m²',[1,'o8','o15'],'空心＝單數循環之後每週（循環 1–2、3–4…之間）'],['Dactinomycin 1.5 mg/m²',[1]]],g:['if',2,20,'不做初級預防；條件同 IVA'],next:'eu'},
+ vaB:{n:'VA（EpSSG，接在 IVA 之後）',len:21,rows:[['Vincristine 1.5 mg/m²',[1]],['Dactinomycin 1.5 mg/m²',[1],'RT 期間及其後 2 週停（四肢除外）']],g:['if',2,20,'不做初級預防；條件同 IVA'],next:'eu'},
+ meu:{n:'維持（EpSSG）',len:28,rows:[['Vinorelbine 25 mg/m² IV（極高風險可口服 60 mg/m²）',[1,8,15]],['口服 cyclophosphamide 25 mg/m²/日',[[1,28]],'循環之間不停']],g:null,next:'eu'}};
+const LSCH={'cog-vlr':['va2032'],'cog-lr':['vac','vacva'],'cog-ir':['vac','vi','mcog'],'eu-a':['vaA'],'eu-b':['iva','vaB'],'eu-c':['iva','vaB'],'eu-hr':['iva','meu'],'eu-g':['ivado','iva','meu'],'eu-h':['ivado','iva','meu']};
+const NEXT={cog:'ANC ≥ 750/µL、血小板 ≥ 75,000/µL',eu:'ANC ≥ 1×10⁹/L（或 WBC ≥ 2×10⁹/L）、血小板 ≥ 80×10⁹/L',none:'依 protocol'};
+function sch(k){const S=SCH[k],N=S.len,col=d=>`grid-column:${d+1}`;
+ const grid=`style="grid-template-columns:minmax(10em,15em) repeat(${N},minmax(12px,1fr))"`;
+ const bg=Array.from({length:N},(_,i)=>`<i style="${col(i+1)}" class="${[1,8,15,22].includes(i+1)?'wk':''}"></i>`).join('');
+ const head=`<div class="sg-r sg-h" ${grid}><span></span>${[1,8,15,22].filter(d=>d<=N).map(d=>`<span style="${col(d)}">d${d}</span>`).join('')}</div>`;
+ const rows=S.rows.map(([l,ds,note])=>`<div class="sg-r" ${grid}><b>${l}${note?`<small>${note}</small>`:''}</b>${bg}${ds.map(d=>Array.isArray(d)?`<em class="bar" style="grid-column:${d[0]+1}/${d[1]+2}"></em>`:typeof d==='string'?`<em class="dot o" style="${col(+d.slice(1))}"></em>`:`<em class="dot" style="${col(d)}"></em>`).join('')}</div>`).join('');
+ const g=S.g?`<div class="sg-r" ${grid}><b>G-CSF<small>${S.g[0]==='on'?'每循環常規給':'有條件才給'}</small></b>${bg}<em class="gbar ${S.g[0]}" style="grid-column:${S.g[1]+1}/${S.g[2]+2}">${S.g[3]}</em></div>`:'';
+ return `<figure class="sg"><figcaption><b>${S.n}</b>每 ${N} 天一循環；d${N+1} 開始下個循環的條件：${NEXT[S.next]}</figcaption><div class="scroll"><div class="sg-in">${head}${rows}${g}</div></div></figure>`}
+const SHORT=[
+ ['非轉移型，需要三藥方案','VIE（vincristine＋ifosfamide＋etoposide）','IRS-IV 隨機試驗（Crist 2001，PMID 11408506，883 人）3 年 FFS：VAC 75%、VAI 77%、VIE 77%（P=.42）。唯一完全不含 dactinomycin 且有隨機等效證據的方案；代價是 ifosfamide 腎毒性、etoposide 次發性白血病，且為 1990 年代試驗。'],
+ ['COG 中風險（VAC/VI）','VI 循環本來就不含 dactinomycin','ARST0531 證實 VAC/VI 不劣於 VAC，dactinomycin 用量約少一半；「全部 VAC 改成 VI」未經試驗。'],
+ ['低風險（VA、VAC→VA）','沒有有證據的替代','治癒主要靠 dactinomycin，拿掉只剩 vincristine；缺藥時應優先保留給這群病人。'],
+ ['EpSSG（IVA、IVADo）','沒有現成的替代方案','每個循環都含 dactinomycin；ESCP 只寫了反方向規則（心毒性時以 dactinomycin 補回省略的 doxorubicin）。'],
+ ['Wilms 腫瘤','查不到有證據的替代','EE4A、DD4A 都以 vincristine＋dactinomycin 為骨幹。']];
 function det(id){const L=LANES.find(l=>l.id===id),D=DETAIL[id];if(!L||!D)return '';
- return `<article class="dt"><h3>${L.n}<span>${L.d}</span></h3><dl><dt>間隔</dt><dd>${D.iv}</dd><dt>開始下個循環</dt><dd>${D.st}</dd><dt>G-CSF</dt><dd>${D.gc}</dd><dt>放療</dt><dd>${D.rt}</dd><dt>評估</dt><dd>${D.ev}</dd></dl><div class="scroll"><table class="stack"><thead><tr><th>藥物</th><th>劑量</th><th>給藥日</th></tr></thead><tbody>${D.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="src">出處：${D.src}</p></article>`}
+ const sc=(LSCH[id]||[]).map(sch).join('');
+ return `<article class="dt"><h3>${L.n}<span>${D.iv}</span></h3>${sc||'<p class="lead">此方案的公開資料不足以畫出循環週曆，只列文字。</p>'}<dl><dt>放療</dt><dd>${D.rt}</dd><dt>評估</dt><dd>${D.ev}</dd><dt>G-CSF</dt><dd>${D.gc}</dd><dt>開始條件</dt><dd>${D.st}</dd></dl><details><summary>劑量與給藥日表</summary><div class="scroll"><table class="stack"><thead><tr><th>藥物</th><th>劑量</th><th>給藥日</th></tr></thead><tbody>${D.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></details><p class="src">出處：${D.src}</p></article>`}
 let SEL=null,HITS=[];
 function showDet(){const ids=SEL?[SEL]:HITS;$('dtl').innerHTML=ids.length?ids.map(det).join(''):'<p class="lead">目前輸入無法分組；點任一泳道可看該方案細節。</p>';$('dtreset').hidden=!SEL}
 function lane(L){
@@ -382,6 +428,7 @@ function lane(L){
 const pctE=w=>((w-1)/W*100);
 function axis(){const t=[1,7,13,19,25,31,37,43,49,55,61,67,73];return `<div class="axis"><div></div><div class="ax">${t.map(w=>`<span style="left:${pctE(w)}%">wk ${w}</span>`).join('')}</div></div>`}
 $('tl').innerHTML=axis()+LANES.map(lane).join('')+axis();
+$('shortb').innerHTML=SHORT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 $('gc1').textContent=GC_COG+' 循環開始條件：'+ST_COG;$('gc2').textContent=GC_EU+' 循環開始條件：'+ST_EU;
 $('unres').innerHTML=UNRES.map(u=>`<li><span class="${u[0]==='r'?'st-r':'st-y'}">${u[0]==='r'?'不上圖':'只附註'}</span>　<b>${u[1]}</b>：${u[2]}</li>`).join('');
 $('refs').innerHTML=REFS.map(r=>`<tr><td>${r[0]}</td><td>${/^(NCT|ESCP)/.test(r[1])?r[1]:'PMID '+r[1]}</td><td>${r[2]}</td></tr>`).join('');
