@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RMS 風險分層時間軸</title>
-<meta name="claude:search" content="橫紋肌肉瘤風險分層與治療時間軸的臨床教學工具。輸入融合狀態、組織型、部位、大小、淋巴結、轉移、IRS 分組與年齡，同時判讀 COG、EpSSG FaR-RMS 與 RMS2005 三套分組並列出每一步的出處，再把對應的治療泳道在同一條週軸上亮起來。像一張可互動的方案流程圖加泳道圖。">
+<meta name="claude:search" content="橫紋肌肉瘤風險分層與治療時間軸的臨床教學工具，含各方案每幾週一循環、劑量、開始條件與 G-CSF 使用時機。輸入融合狀態、組織型、部位、大小、淋巴結、轉移、IRS 分組與年齡，同時判讀 COG、EpSSG FaR-RMS 與 RMS2005 三套分組並列出每一步的出處，再把對應的治療泳道在同一條週軸上亮起來。像一張可互動的方案流程圖加泳道圖。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
 <style>
@@ -62,7 +62,20 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 .scroll{overflow-x:auto}
 .tl{min-width:980px;background:var(--sf);border:1px solid var(--rule);border-radius:6px;padding:12px 14px 16px}
 .row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:center;padding:8px 8px 8px 12px;border-top:1px solid var(--rule2);transition:opacity .15s}
+.row[data-id]{cursor:pointer}
 .row.dim{opacity:.36}
+.gc{position:absolute;right:2px;bottom:1px;font:700 11px/1 var(--sans);text-decoration:none;color:var(--ink);background:#F2C94C;border-radius:2px;padding:1px 3px;z-index:3}
+.dt{background:var(--sf);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin-bottom:14px}
+.dt h3{font:600 20px/1.3 var(--serif);margin:0 0 10px}.dt h3 span{display:block;font:400 14px var(--sans);color:var(--soft)}
+.dt dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 14px;margin:0 0 12px;font-size:15px}
+.dt dt{font-weight:700;color:var(--pt)}.dt dd{margin:0}
+@media(max-width:600px){.dt dl{grid-template-columns:minmax(0,1fr)}.dt dd{margin-bottom:6px}}
+.dt .src{font-size:13px;color:var(--soft);margin:8px 0 0}
+.gcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+@media(max-width:800px){.gcmp{grid-template-columns:minmax(0,1fr)}}
+.gcmp div{background:var(--ambbg);border-left:4px solid #C9A227;border-radius:4px;padding:12px 14px;font-size:15px}
+.gcmp b{display:block;font:600 17px/1.3 var(--serif);margin-bottom:4px}
+#dtreset{font:14px var(--sans);min-height:44px;padding:6px 14px;border:1px solid var(--rule);border-radius:4px;background:var(--sf);color:var(--ink);cursor:pointer;margin-bottom:12px}
 .row.hit{background:var(--ptbg);box-shadow:inset 4px 0 0 var(--pt)}
 .row.hit2{box-shadow:inset 4px 0 0 var(--amb)}
 .sysh{grid-column:1/-1;font:600 18px/1.3 var(--serif);padding:14px 0 2px;border:0}
@@ -113,7 +126,7 @@ footer{font-size:13px;color:var(--soft)}
 <header class="band"><div class="in">
 <h1>RMS 風險分層 → 治療時間軸</h1>
 <p>輸入病灶資料，三套分組（COG、EpSSG FaR-RMS、EpSSG RMS2005）同時判讀並列出每一步的依據；對應的治療泳道在同一條線性週軸上亮起來。資料不齊時寧可顯示「無法分組」，不替你猜。</p>
-<div class="meta"><span>依據 <b>15 篇 PMID + 4 個試驗登錄</b>，Europe PMC 往返核實</span><span>PMID 查證日 <b>2026-12-14</b></span><span>更新 <b>2026-12-14</b></span><span><a href="../" style="color:#9FD6DA">onco-tools 首頁</a></span></div>
+<div class="meta"><span>依據 <b>15 篇 PMID、ARST1431 protocol、ESCP 2023 指引</b>，Europe PMC 往返核實</span><span>PMID 查證日 <b>2026-12-14</b></span><span>更新 <b>2026-12-14</b></span><span><a href="../" style="color:#9FD6DA">onco-tools 首頁</a></span></div>
 </div></header>
 
 <section class="band"><div class="in top">
@@ -151,14 +164,22 @@ footer{font-size:13px;color:var(--soft)}
 <p class="lead">每格一個循環，寬度＝循環長度。斜線＝推導或僅有登錄層級出處；直條紋＝試驗中的延伸臂。亮起的泳道＝目前輸入的分組（藍框 COG／FaR-RMS，黃框 RMS2005）。</p>
 <div class="scroll"><div class="tl" id="tl"></div></div>
 <div class="key">
-<span><em class="r-VAC"></em>VAC</span><span><em class="r-VI"></em>VI</span><span><em class="r-VA"></em>VA</span><span><em class="r-IVA"></em>IVA</span><span><em class="r-IVADo"></em>IVADo</span><span><em class="r-VDCIE"></em>VDC/IE</span><span><em class="r-mnt"></em>維持</span><span><em style="background:var(--rust)"></em>放療</span><span>◆ 評估或決策點</span>
+<span><em class="r-VAC"></em>VAC</span><span><em class="r-VI"></em>VI</span><span><em class="r-VA"></em>VA</span><span><em class="r-IVA"></em>IVA</span><span><em class="r-IVADo"></em>IVADo</span><span><em class="r-VDCIE"></em>VDC/IE</span><span><em class="r-mnt"></em>維持</span><span><em style="background:var(--rust)"></em>放療</span><span>◆ 評估或決策點</span><span><s class="gc" style="position:static">G</s> 該循環後給 G-CSF</span><span>點泳道看療程細節</span>
 </div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="detail"><div class="in">
+<h2>療程細節：每幾週一次、何時給 G-CSF</h2>
+<p class="lead">預設顯示目前分組對應的方案；點上方任一泳道可單看該方案。</p>
+<div class="gcmp"><div><b>COG：VAC 後常規給</b><span id="gc1"></span></div><div><b>EpSSG：不常規預防，出事後才加</b><span id="gc2"></span></div></div>
+<button type="button" id="dtreset" hidden>回到目前分組</button>
+<div id="dtl"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in cols">
 <div>
-<h2>刻意沒畫上圖的項目</h2>
-<p class="lead">查無原文或來源互相矛盾，上圖會被誤讀成定論。</p>
+<h2>沒畫上圖或只附註的項目</h2>
+<p class="lead">查無原文、試驗中無結果，或各方案不同不能混用。</p>
 <ol class="list" id="unres"></ol>
 </div>
 <div>
@@ -272,8 +293,8 @@ function r05(x){const st=[],miss=[],warn=[];
  if(x.size==='le5'&&x.age<10){st.push([SITES[x.site].n+'為 RMS2005 不利部位；大小與年齡皆有利 → D 標準風險',P.ds]);return R('D',st,miss,warn)}
  st.push([SITES[x.site].n+'為 RMS2005 不利部位；大小或年齡不利 → E 高風險',P.ds]);return R('E',st,miss,warn)}
 const LANE_COG={VLR:['cog-vlr','cog-lr'],LR:['cog-lr'],IR:['cog-ir'],HR:['cog-hr31','cog-hr0431'],M:[]};
-const LANE_FAR={A:['eu-a'],B:['eu-b'],C:['eu-c'],D:['eu-hr'],E:['eu-hr'],F:['eu-hr'],G:['eu-vhr'],H:['eu-vhr']};
-const LANE_R05={A:['eu-a'],B:['eu-b'],C:['eu-c'],D:['eu-c'],E:['eu-hr'],F:['eu-hr'],G:['eu-hr'],H:['eu-vhr']};
+const LANE_FAR={A:['eu-a'],B:['eu-b'],C:['eu-c'],D:['eu-hr'],E:['eu-hr'],F:['eu-hr'],G:['eu-g'],H:['eu-h']};
+const LANE_R05={A:['eu-a'],B:['eu-b'],C:['eu-c'],D:['eu-c'],E:['eu-hr'],F:['eu-hr'],G:['eu-hr'],H:['eu-g']};
 </script>
 
 <script>
@@ -281,34 +302,56 @@ const LANE_R05={A:['eu-a'],B:['eu-b'],C:['eu-c'],D:['eu-c'],E:['eu-hr'],F:['eu-h
 const W=76; // 週軸 wk1..76，線性不換刻度
 const pct=w=>((w-1)/W*100).toFixed(3)+'%';
 const cyc=(start,n,r,len=3,u)=>Array.from({length:n},(_,i)=>({s:start+len*i,e:start+len*(i+1),r,u:typeof u==='function'?u(i):u}));
-const alt=(n)=>Array.from({length:n},(_,i)=>({s:1+3*i,e:4+3*i,r:i%2?'VI':'VAC',u:i>=4}));
+const at=(list,r,g)=>list.map(s=>({s,e:s+3,r,g}));
+const IR=[[1,'VAC'],[4,'VI'],[7,'VAC'],[10,'VI'],[13,'VAC'],[16,'VI'],[19,'VI'],[22,'VAC'],[25,'VI'],[28,'VAC'],[31,'VI'],[34,'VAC'],[37,'VI'],[40,'VAC']].map(([s,r])=>({s,e:s+3,r,g:r==='VAC'}));
 const LANES=[
  {sys:'COG（FOXO1 融合狀態為主軸）'},
  {id:'cog-vlr',n:'極低風險',d:'ARST2032：VA 8 循環',tag:['trial','試驗中'],b:cyc(1,8,'VA'),ev:[],note:'Stage 1、CG I、融合陰性、MYOD1／TP53 野生型。試驗中、無結果，不可寫成「已證實可減量」。'},
- {id:'cog-lr',n:'低風險',d:'VAC×4 → VA×4',tag:['std','ARST0331 已確立'],b:cyc(1,4,'VAC').concat(cyc(13,4,'VA')),ev:[{k:'pt',w:12,t:'wk 12 眼眶反應'},{k:'rt',s:13,e:19,t:'RT（CG II／III）',u:true}],note:'CPA 1.2 g/m²／循環，累積 4.8 g/m²；ARST0331 subset 1：3 年 FFS 89%、OS 98%。眼眶 CG III 於 wk 12 未達 CR → RT 50.4 Gy（此條出自 ARST2032 登錄與 Haduong 轉述，試驗中）。極低風險病人也會亮起此道：ARST0331 subset 1 含 Stage 1 CG I，是已確立的治療。RT 期間停 dactinomycin。RT 起點與長度僅有登錄層級出處。'},
- {id:'cog-ir',n:'中風險',d:'ARST1431 骨架：VAC/VI 14 循環＋維持',tag:['std','現行骨架'],b:alt(14).concat(cyc(43,6,'mnt',4)),ev:[{k:'pt',w:9,t:'wk 9 最早延遲切除'},{k:'pt',w:12,t:'wk 12 定 RT 劑量'},{k:'rt',s:13,e:19,t:'RT wk 13–18'}],note:'循環 5–14 依交替規則推導（斜線），非逐週轉錄；RT 期間用藥會變動。維持（vinorelbine＋口服 CPA，6×28 天）劑量依 protocol；以修正案加入、只與歷史對照比較，獨立效益未經隨機檢驗。Temsirolimus 加入未改善 EFS。'},
- {id:'cog-hr31',n:'高風險（現行試驗）',d:'ARST2031 對照臂 VAC 14 循環＋維持',tag:['trial','試驗中'],b:cyc(1,14,'VAC').concat(cyc(43,6,'mnt',4)),ev:[{k:'pt',w:13,t:'wk 13 RT 起（wk 12 影像反應為次要終點）'},{k:'pt',w:40,t:'wk 40 RT 起'}],note:'VINO-AC vs VAC 隨機試驗，無結果，不得標為標準治療。融合狀態須於 wk 4 前確定。登錄只給 RT 起始週，未給長度，故只標點。'},
- {id:'cog-hr0431',n:'高風險（歷史）',d:'ARST0431 單臂，54 週',tag:['hist','歷史'],b:[{s:1,e:7,r:'VI',x:'VI'},{s:7,e:20,r:'VDCIE',x:'VDC/IE 間隔壓縮'},{s:20,e:26,r:'VI',x:'VI'},{s:26,e:35,r:'VDCIE',x:'VDC/IE'},{s:38,e:47,r:'VAC',x:'VAC'},{s:47,e:53,r:'VI',x:'VI'}],ev:[{k:'rt',s:20,e:26,t:'RT wk 20–25'}],note:'依摘要的週區段繪製（無循環數，登錄逐週表與摘要差 3 週）。3 年 EFS 38%、OS 56%；Oberlin 因子 ≤1 者 69%、≥2 者 20%。無 temozolomide。'},
- {sys:'EpSSG（RMS2005 方案；FaR-RMS 分組）'},
- {id:'eu-a',n:'低風險 A',d:'VA×8',tag:['std','RMS2005'],b:cyc(1,8,'VA'),ev:[],note:'不做延遲手術、不做 RT；RMS2005 稱 22 週。FaR-RMS 未明列低／標準風險方案，此處沿用 RMS2005。'},
- {id:'eu-b',n:'標準風險 B',d:'IVA×4 → VA×5',tag:['std','RMS2005'],b:cyc(1,4,'IVA').concat(cyc(13,5,'VA')),ev:[],note:'無 RT、不需延遲手術。'},
- {id:'eu-c',n:'標準風險 C（及 RMS2005 D）',d:'IVA×9；部分改 IVA×5＋VA×4',tag:['std','RMS2005'],b:cyc(1,9,'IVA'),ev:[{k:'pt',w:9,t:'wk 9 評估'},{k:'sg',s:10,e:13,t:'延遲切除'},{k:'rt',s:13,e:19,t:'RT（C 選擇性）',u:true}],note:'wk 9 CR 且大小年齡有利 → IVA×9；其餘 IVA×5＋VA×4。RMS2005 D 組：IVA×9、RT 必做。RT wk 13 起 5–6 週僅有登錄層級出處。'},
- {id:'eu-hr',n:'高風險（FaR-RMS D／E／F）',d:'IVA×9 → 維持 6 循環',tag:['std','RMS2005 標準'],b:cyc(1,9,'IVA').concat(cyc(28,6,'mnt',4,true),cyc(52,6,'mnt',4,'t')),ev:[{k:'pt',w:9,t:'wk 9 評估'},{k:'sg',s:10,e:13,t:'延遲切除'},{k:'rt',s:13,e:19,t:'RT wk 13',u:true}],note:'IVADo 未優於 IVA（3 年 EFS 67.5% vs 63.3%，p=0.33）。維持 vinorelbine 25 mg/m² d1,8,15＋口服 CPA 25 mg/m²/日：5 年 DFS 77.6% vs 69.8%（p=0.061，主要終點未達顯著），OS 86.5% vs 73.7%；10 年 DFS 77.1% vs 66.5%（P=.025）。維持約於 IVA 結束後 6 週內開始（起點為約值）；直條紋＝FaR-RMS 隨機延長至 12 循環（試驗中）。'},
- {id:'eu-vhr',n:'極高風險（FaR-RMS G／H）',d:'IVADo×4＋IVA×5 → 維持',tag:['std','EpSSG 建議'],b:cyc(1,4,'IVADo').concat(cyc(13,5,'IVA'),cyc(28,6,'mnt',4,true),cyc(52,6,'mnt',4,'t')),ev:[{k:'pt',w:9,t:'wk 9 評估'},{k:'rt',s:13,e:19,t:'RT wk 13',u:true}],note:'RMS2005 H：單臂 IVADo×4＋IVA×5＋維持 6 循環。FaR-RMS 極高風險維持 12 循環為設計隱含（直條紋），第 12 循環內再隨機：停止 vs 延長至 24 個月（超出本軸）。FaR-RMS 誘導另隨機 IrIVA（試驗中）。'}
+ {id:'cog-lr',n:'低風險',d:'VAC×4 → VA×4，每 3 週',tag:['std','ARST0331 已確立'],b:at([1,4,7,10],'VAC',true).concat(cyc(13,4,'VA')),ev:[{k:'pt',w:9,t:'wk 9 評估'},{k:'rt',s:13,e:19,t:'RT（CG I 不做）'}],note:'累積 cyclophosphamide 4.8 g/m²；ARST0331 subset 1：3 年 FFS 89%、OS 98%。同一骨架在 ARST1431 Regimen C 的週程與 G-CSF 規則見療程細節。極低風險病人也會亮起此道：ARST0331 subset 1 含 Stage 1 CG I。'},
+ {id:'cog-ir',n:'中風險',d:'ARST1431：VAC/VI 14 循環＋維持',tag:['std','現行骨架'],b:IR.concat(cyc(43,6,'mnt',4)),ev:[{k:'pt',w:9,t:'wk 9 CR 評估（定 RT 劑量、考慮延遲切除）'},{k:'rt',s:13,e:19.5,t:'RT wk 13 起，最長 6.5 週'},{k:'pt',w:30,t:'wk 30 評估'},{k:'pt',w:42,t:'wk 42 評估'},{k:'pt',w:54,t:'wk 54 評估'},{k:'pt',w:67,t:'wk 67 治療結束評估'}],note:'循環順序依 protocol 逐週表：第 6、7 循環連續兩個 VI（放療期間），不是嚴格交替。累積 cyclophosphamide 8.4 g/m²。維持以修正案加入、只與歷史對照比較；temsirolimus 加入未改善 EFS。'},
+ {id:'cog-hr31',n:'高風險（現行試驗）',d:'ARST2031 對照臂 VAC 14 循環＋維持',tag:['trial','試驗中'],b:cyc(1,14,'VAC').concat(cyc(43,6,'mnt',4)),ev:[{k:'pt',w:13,t:'wk 13 RT 起（wk 12 影像反應為次要終點）'},{k:'pt',w:40,t:'wk 40 RT 起'}],note:'VINO-AC vs VAC 隨機試驗，無結果，不得標為標準治療。融合狀態須於 wk 4 前確定。登錄只給 RT 起始週，未給長度；G-CSF 規則登錄未載，故不標。'},
+ {id:'cog-hr0431',n:'高風險（歷史）',d:'ARST0431 單臂，54 週',tag:['hist','歷史'],b:[{s:1,e:7,r:'VI',x:'VI'},{s:7,e:20,r:'VDCIE',x:'VDC/IE 每 2 週交替',g:true},{s:20,e:26,r:'VI',x:'VI'},{s:26,e:35,r:'VDCIE',x:'VDC/IE',g:true},{s:38,e:47,r:'VAC',x:'VAC',g:true},{s:47,e:53,r:'VI',x:'VI'}],ev:[{k:'rt',s:20,e:26,t:'RT wk 20–25'}],note:'依摘要的週區段繪製（登錄逐週表與摘要差 3 週）。3 年 EFS 38%、OS 56%；Oberlin 因子 ≤1 者 69%、≥2 者 20%。'},
+ {sys:'EpSSG（ESCP 2023 指引方案；FaR-RMS 分組）'},
+ {id:'eu-a',n:'低風險 A',d:'VA×8，每 3 週',tag:['std','EpSSG 標準'],b:cyc(1,8,'VA'),ev:[],note:'總長 22 週；不做延遲手術、不做 RT。'},
+ {id:'eu-b',n:'標準風險 B',d:'IVA×4 → VA×5，每 3 週',tag:['std','EpSSG 標準'],b:cyc(1,4,'IVA').concat(cyc(13,5,'VA')),ev:[],note:'總長 25 週；IRS I 已完全切除，不做 RT、不做二次手術。'},
+ {id:'eu-c',n:'標準風險 C（及 RMS2005 D）',d:'有 RT：IVA×5 → VA×4；無 RT：IVA×9',tag:['std','EpSSG 標準'],b:cyc(1,5,'IVA').concat(cyc(16,4,'VA')),ev:[{k:'pt',w:9,t:'wk 9 反應評估'},{k:'rt',s:13,e:19,t:'局部控制 wk 13'}],note:'圖為「合併 RT」版本；不做 RT 者 IVA×9。膀胱／前列腺不論有無 RT 一律 IVA×9。RT 期間及其後 2 週不給 dactinomycin（四肢除外）。'},
+ {id:'eu-hr',n:'高風險（FaR-RMS D／E／F）',d:'IVA×9 → 維持 6 個月',tag:['std','EpSSG 標準'],b:cyc(1,9,'IVA').concat(cyc(28,6,'mnt',4),cyc(52,6,'mnt',4,'t')),ev:[{k:'pt',w:9,t:'wk 9 反應評估'},{k:'rt',s:13,e:19,t:'局部控制 wk 13'}],note:'IVA 9 循環後達臨床 CR 才開始維持（起點約 wk 28）。IVADo 未優於 IVA（3 年 EFS 67.5% vs 63.3%，p=0.33）。維持：5 年 DFS 77.6% vs 69.8%（p=0.061，主要終點未達顯著），OS 86.5% vs 73.7%；10 年 DFS 77.1% vs 66.5%（P=.025）。直條紋＝FaR-RMS 隨機延長至 12 個月（試驗中）。'},
+ {id:'eu-g',n:'極高風險 G（融合陽性＋N1）',d:'IVADo×4 → IVA×5 → 維持 12 個月',tag:['std','EpSSG 標準'],b:cyc(1,4,'IVADo').concat(cyc(13,5,'IVA'),cyc(28,12,'mnt',4)),ev:[{k:'pt',w:9,t:'wk 9 反應評估'},{k:'rt',s:13,e:19,t:'局部控制 wk 13'}],note:'IVA 9 循環後達臨床 CR 才開始維持；殘留影像異常應切片或切除。FaR-RMS 於第 12 循環再隨機：停止 vs 延長至 24 個月（超出本軸，試驗中）。'},
+ {id:'eu-h',n:'極高風險 H（轉移）',d:'IVADo×4 → IVA×5 → 維持 12 個月',tag:['std','EpSSG 標準'],b:cyc(1,4,'IVADo').concat(cyc(13,5,'IVA'),cyc(28,12,'mnt',4)),ev:[{k:'pt',w:9,t:'wk 9 反應評估'},{k:'rt',s:19,e:25,t:'局部控制 wk 19'}],note:'轉移型的局部控制在 wk 19，比非轉移型晚 6 週。FaR-RMS 另有誘導 IrIVA 與轉移處放療範圍的隨機（試驗中）。'}
 ];
+const GC_COG='每個 VAC 循環後都給（初級預防）：化療結束 24 小時後開始，filgrastim 5 µg/kg/日皮下注射，直到 nadir 後 ANC ≥ 2,000/µL；或 pegfilgrastim 單劑（體重 <45 kg 給 0.1 mg/kg，≥45 kg 給 6 mg）。下個循環開始前至少 24 小時停。VI 循環常規不給；若 VI 後 ANC 恢復延遲超過 1 週，之後的 VI 循環才加（irinotecan 不減量）。';
+const GC_EU='不需初級預防。前一循環後若發生危及生命的 3–4 級中性球低下感染，或因毒性延誤超過 1 週，之後每個循環後都建議給；發燒性中性球低下或中性球低下延長時，可依院規考慮。給到 WBC > 1×10⁹/L 連續 3 天。';
+const ST_COG='ANC ≥ 750/µL 且血小板 ≥ 75,000/µL（nadir 後回升），總膽紅素 ≤ 1.5 倍正常上限。未達 → 延 1 週再評估。停 G-CSF 後出現次發性下降（ANC 曾回到 >750 又掉下來），其餘條件符合仍可照給、不減量。';
+const ST_EU='WBC ≥ 2×10⁹/L 或 ANC ≥ 1×10⁹/L，且血小板 ≥ 80×10⁹/L，無重要器官功能異常。循環之間的每週 vincristine，只要臨床狀況良好，血球低也照給。';
+const S1431='ARST1431 protocol（NCT02567435，2020-11-16 版）§4、§5.4、§17.7';
+const SESCP='SIOPE 歐洲標準照護指引 ESCP 橫紋肌肉瘤 v2.0（2023-07-11）§3、§6.3.1';
+const IVAROWS=[['Ifosfamide','3 g/m²/日，3 小時輸注','d1–2（每循環 6 g/m²），併 mesna 3 g/m² 與水化'],['Vincristine','1.5 mg/m²（上限 2 mg）','每循環 d1；第 1–7 週每週一次'],['Dactinomycin','1.5 mg/m²（上限 2 mg）','每循環 d1；RT 期間及其後 2 週停（四肢除外）']];
+const MNT_EU=[['Vinorelbine','25 mg/m² IV（或口服 60 mg/m²，極高風險組）','d1、8、15，每 28 天'],['Cyclophosphamide 口服','25 mg/m²/日','每日連續，循環間不停']];
+const DETAIL={
+ 'cog-vlr':{iv:'VA 每 3 週一循環 × 8（試驗中）',rows:[['Vincristine','依 protocol','每循環 d1；循環 1、3、5、7 加 d8、d15'],['Dactinomycin','依 protocol','每循環 d1']],st:'依 protocol（登錄未載）',gc:'方案不含 cyclophosphamide；登錄未載 G-CSF 規則。',rt:'CG I 不做 RT。',ev:'依 protocol。',src:'ARST2032 登錄 NCT05304585；Haduong 2022 PMID 35129294'},
+ 'cog-lr':{iv:'每 3 週一循環 × 8：VAC × 4（wk 1、4、7、10）→ VA × 4（wk 13、16、19、22）；治療結束評估 wk 24',rows:[['Vincristine','1.5 mg/m²（上限 2 mg）','wk 1–10、13–22 每週'],['Dactinomycin','0.05 mg/kg（≥14 kg；上限 2.5 mg）','wk 1、4、7、10、13、16、19、22 的 d1；RT 期間依 protocol 調整'],['Cyclophosphamide','1,200 mg/m²，併 mesna','wk 1、4、7、10 的 d1']],st:ST_COG,gc:'VAC 循環（wk 1、4、7、10）後給，規則同中風險；VA 循環不給。',rt:'wk 13 起；CG I 不做。眼眶 CG III 於 wk 12 未達 CR → 50.4 Gy（ARST2032，試驗中）。',ev:'wk 9；治療結束 wk 24。',src:S1431+'（Regimen C：融合陰性肺泡型、低風險分期，同一 VAC×4→VA×4 骨架）；Walterhouse 2014 PMID 25267746'},
+ 'cog-ir':{iv:'VAC／VI 每 3 週一循環 × 14（wk 1–42）→ 維持每 4 週一循環 × 6（wk 43–66）',rows:[['VAC：vincristine','1.5 mg/m²（上限 2 mg）','d1'],['VAC：dactinomycin','0.05 mg/kg（≥14 kg；上限 2.5 mg）','d1（wk 13 那劑在 RT 開始前給）'],['VAC：cyclophosphamide','1,200 mg/m²，併 mesna','d1'],['VI：vincristine','1.5 mg/m²','d1'],['VI：irinotecan','50 mg/m²/日（上限 100 mg/日）','d1–5；cefixime 預防腹瀉'],['每週 vincristine','1.5 mg/m²','wk 1–12 每週；之後 wk 13、16、17、19、20、22–26、28、31–34、37、38'],['維持：vinorelbine','25 mg/m² IV','d1、8、15，每 28 天'],['維持：口服 cyclophosphamide','25 mg/m²/日','d1–28']],st:ST_COG+' 維持期同樣以 ANC ≥ 750、血小板 ≥ 75,000 為開始條件。VAC 後 ANC 恢復延遲 >1 週 → 下一個 VAC 的 dactinomycin 與 cyclophosphamide 減 25%。',gc:GC_COG,rt:'原發處 wk 13 開始，最長 6.5 週；轉移處於 VAC/VI 結束後（wk 43）。原發處劑量（Gy）：CG I 融合陰性 0；CG I 融合陽性或 CG II 36；CG III ≤5 cm：wk 9 未 CR 50.4、CR 36；CG III >5 cm：未 CR 59.4、CR 36。延遲切除後：R0 36、鏡下殘留 41.4、肉眼殘留 50.4／59.4（依診斷時大小）。',ev:'wk 9（CR 須影像無可測腫瘤，加 PET 陰性或切片確認）、wk 30、wk 42、wk 54、治療結束 wk 67。',src:S1431+'；Gupta 2024 PMID 38936378'},
+ 'cog-hr31':{iv:'VAC 每 3 週一循環 × 14 → 維持每 4 週一循環 × 6（試驗中）',rows:[['Cyclophosphamide','1.2 g/m²／循環','每循環'],['維持','vinorelbine＋口服 cyclophosphamide','d1、8、15＋d1–28，每 28 天']],st:'依 protocol（登錄未載）',gc:'登錄未載，依 protocol。',rt:'原發 wk 13、轉移處 wk 40 起。',ev:'wk 12 影像反應（次要終點）。',src:'ARST2031 登錄 NCT04994132'},
+ 'cog-hr0431':{iv:'VI（wk 1–6）→ VDC 與 IE 每 2 週交替（wk 7–19）→ VI＋RT（wk 20–25）→ VDC/IE（wk 26–34）→ VAC（wk 35–46）→ VI（wk 47–52），共 54 週',rows:[['VDC','vincristine＋doxorubicin＋cyclophosphamide','wk 7、11、15、28、32'],['IE','ifosfamide＋etoposide','wk 9、13、17、26、30'],['VAC','vincristine＋dactinomycin＋cyclophosphamide','wk 35、38、41、44'],['VI','vincristine＋irinotecan','wk 1、4、20、23、47、50']],st:'依 protocol（登錄未載）',gc:'VDC、IE、VAC 之後都給：最後一劑化療後 24–36 小時開始，到血球恢復；登錄列出的週次為 wk 7–9、11–13、15–17、22、26、28–30、32、33、35、38、41–44。VI 之後不給。',rt:'wk 20–25；顱內或脊髓壓迫可提早至 wk 1–6，廣泛轉移處可延至 wk 47–52。',ev:'依 protocol。',src:'ARST0431 登錄 NCT00354744（逐週表）；Weigel 2016 PMID 26503200'},
+ 'eu-a':{iv:'VA 每 3 週一循環 × 8（wk 1–22），循環之間每週 vincristine',rows:[['Vincristine','1.5 mg/m²（上限 2 mg）','每循環 d1，並在循環 1–2、3–4、5–6、7–8 之間每週給'],['Dactinomycin','1.5 mg/m²（上限 2 mg）','每循環 d1']],st:ST_EU,gc:GC_EU,rt:'不做。',ev:'依指引第 4 章。',src:SESCP},
+ 'eu-b':{iv:'IVA 每 3 週 × 4（wk 1、4、7、10）→ VA 每 3 週 × 5（wk 13–25）',rows:IVAROWS,st:ST_EU,gc:GC_EU,rt:'不做（IRS I 已完全切除）。',ev:'依指引第 4 章。',src:SESCP},
+ 'eu-c':{iv:'每 3 週一循環 × 9。合併 RT：IVA × 5 → VA × 4；不做 RT：IVA × 9；膀胱／前列腺一律 IVA × 9',rows:IVAROWS,st:ST_EU,gc:GC_EU,rt:'局部控制 wk 13；第 5 循環的 ifosfamide 可延後到與 RT 錯開。',ev:'wk 9 反應評估（3 個循環後）。',src:SESCP},
+ 'eu-hr':{iv:'IVA 每 3 週 × 9（wk 1–25）→ 達臨床 CR 後維持每 28 天 × 6（6 個月）',rows:IVAROWS.concat(MNT_EU.slice(0,1).map(r=>['維持：vinorelbine','25 mg/m² IV','d1、8、15，每 28 天']),MNT_EU.slice(1)),st:ST_EU,gc:GC_EU,rt:'局部控制 wk 13。',ev:'wk 9 反應評估；IVA 結束時確認 CR 才開始維持。',src:SESCP+'；Bisogno 2019 PMID 31562043'},
+ 'eu-g':{iv:'IVADo 每 3 週 × 4（wk 1–10）→ IVA × 5（wk 13–25）→ 達臨床 CR 後維持每 28 天 × 12（12 個月）',rows:[['Doxorubicin','30 mg/m²/日，4 小時輸注','d1–2（每循環 60 mg/m²），第 1–4 循環']].concat(IVAROWS,MNT_EU),st:ST_EU+' 未滿 1 歲或 <10 kg：第 1 循環依體重計算，耐受後再調升。',gc:GC_EU,rt:'局部控制 wk 13。',ev:'wk 9 反應評估；IVA 結束時殘留影像異常應切片或切除，有存活腫瘤不開始維持。',src:SESCP},
+ 'eu-h':{iv:'IVADo 每 3 週 × 4（wk 1–10）→ IVA × 5（wk 13–25）→ 維持每 28 天 × 12（1 年）',rows:[['Doxorubicin','30 mg/m²/日，4 小時輸注','d1–2（每循環 60 mg/m²），第 1–4 循環']].concat(IVAROWS,MNT_EU),st:ST_EU,gc:GC_EU,rt:'局部控制 wk 19（局部治療前再評估一次）。',ev:'wk 9 反應評估；局部治療前評估。',src:SESCP}
+};
 const UNRES=[
- ['r','中風險「wk 24 第二次評估」','常見於整理表，但在已取得的原文與登錄中查無（不是被反證）。ARST0531 的評估週為 wk 15／30／43，屬 RT wk 4 的另一設計；ARST1431 正式評估排程在 protocol 附錄。'],
- ['r','「>5 cm 肉眼殘留 59.4 Gy」','只見於二手 RT 摘要，追不到 COG 中風險的原文出處；59.4 Gy 見於 FaR-RMS RT1C 試驗臂。'],
- ['r','COG 維持治療的劑量','ARST1431／ARST2031 公開文字只有排程；25 mg/m² 等數字是 EpSSG 的，不能標成 COG 劑量。'],
- ['y','Dactinomycin 劑量','ARST0531 為 0.045 mg/kg（上限 2.5 mg），ARST1431 可行性報告寫 0.05 mg/kg；原因未能裁定，泳道不標劑量。'],
- ['y','FaR-RMS 局部控制起始週','登錄與設計論文都沒寫，未畫。'],
- ['y','ARST2032 Regimen M（MYOD1／TP53 突變）','登錄 12–13 循環 vs Haduong「42 週」，不畫泳道。']];
+ ['y','ARST2031 的 G-CSF 規則與循環開始條件','登錄未載，protocol 未公開，泳道不標 G-CSF。'],
+ ['y','ARST2032 Regimen M（MYOD1／TP53 突變）','登錄 12–13 循環 vs Haduong「42 週」，不畫泳道。'],
+ ['y','FaR-RMS 各隨機臂（IrIVA、維持延長、RT 劑量）','試驗中、無結果，只在附註提及。'],
+ ['y','Dactinomycin 劑量因方案而異','COG ARST1431 為 0.05 mg/kg（≥14 kg），ARST0531 為 0.045 mg/kg；EpSSG 為 1.5 mg/m²。照所用 protocol，不可混用。']];
 const REFS=[
+ ['ARST1431 protocol','NCT02567435','中風險逐週表、劑量、G-CSF、放療劑量、評估週'],['SIOPE ESCP 橫紋肌肉瘤 v2.0（2023）','ESCP','EpSSG 各組方案、局部控制週、G-CSF、開始條件'],
  ['Haduong 2022','35129294','COG 現行分組 Table 3／4'],['Crane 2022','35253352','IRS 分組與 TNM 分期'],['Walterhouse 2014','25267746','低風險 subset 1'],['Walterhouse 2017','28211936','subset 2 今歸中風險'],
- ['Hawkins 2018（ARST0531）','30091945','中風險前身、評估週'],['Oberoi 2023','37243336','ARST1431 前 12 週'],['Gupta 2024（ARST1431）','38936378','中風險骨架、RT wk 13–18、維持'],['Weigel 2016（ARST0431）','26503200','高風險 54 週'],
+ ['Hawkins 2018（ARST0531）','30091945','中風險前身'],['Oberoi 2023','37243336','ARST1431 前 12 週'],['Gupta 2024（ARST1431）','38936378','中風險結果、維持'],['Weigel 2016（ARST0431）','26503200','高風險 54 週'],
  ['Hibbitts 2019','31456361','融合狀態取代組織型（提案，非現行規則）'],['Bisogno 2018','29941280','IVA vs IVADo'],['Bisogno 2019','31562043','維持治療'],['Bisogno 2025','40053891','維持 10 年追蹤（摘要層級）'],
  ['Bisogno 2023','36848614','RMS2005 總結果'],['De Salvo 2024','38400828','RMS2005 A–H'],['Chisholm 2024（FaR-RMS）','38473359','FaR-RMS A–H、COG 中風險≈EpSSG 高風險'],
- ['ARST2032','NCT05304585','極低／低風險（試驗中）'],['ARST2031','NCT04994132','高風險（試驗中）'],['FaR-RMS','NCT04625907','EpSSG 現行試驗'],['RMS2005','NCT00379457','EpSSG 週次']];
+ ['ARST2032','NCT05304585','極低／低風險（試驗中）'],['ARST2031','NCT04994132','高風險（試驗中）'],['ARST0431','NCT00354744','高風險逐週表與 G-CSF 週次'],['FaR-RMS','NCT04625907','EpSSG 現行試驗']];
 const PRESETS=[
  {n:'膀胱／前列腺：三套分歧',v:{fus:'neg',his:'emb',site:'bp',size:'gt5',age:'6',n:'n0',m:'m0',irs:'3',myod:'wt'}},
  {n:'眼眶 CG III',v:{fus:'neg',his:'emb',site:'orbit',size:'le5',age:'4',n:'n0',m:'m0',irs:'3',myod:'wt'}},
@@ -322,12 +365,16 @@ $('site').innerHTML=Object.entries(SITES).map(([k,s])=>`<option value="${k}">${s
 $('presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" data-i="${i}">${p.n}</button>`).join('');
 const lab={VAC:'VAC',VI:'VI',VA:'VA',IVA:'IVA',IVADo:'IVADo',VDCIE:'VDC/IE',mnt:'維持'};
 function runs(b){const out=[];for(const c of b){const l=out[out.length-1];if(l&&!c.x&&!l.x&&l.r===c.r&&l.u===c.u&&l.e===c.s)l.c.push(c),l.e=c.e;else out.push({r:c.r,u:c.u,s:c.s,e:c.e,x:c.x,c:[c]})}return out}
+function det(id){const L=LANES.find(l=>l.id===id),D=DETAIL[id];if(!L||!D)return '';
+ return `<article class="dt"><h3>${L.n}<span>${L.d}</span></h3><dl><dt>間隔</dt><dd>${D.iv}</dd><dt>開始下個循環</dt><dd>${D.st}</dd><dt>G-CSF</dt><dd>${D.gc}</dd><dt>放療</dt><dd>${D.rt}</dd><dt>評估</dt><dd>${D.ev}</dd></dl><div class="scroll"><table class="stack"><thead><tr><th>藥物</th><th>劑量</th><th>給藥日</th></tr></thead><tbody>${D.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="src">出處：${D.src}</p></article>`}
+let SEL=null,HITS=[];
+function showDet(){const ids=SEL?[SEL]:HITS;$('dtl').innerHTML=ids.length?ids.map(det).join(''):'<p class="lead">目前輸入無法分組；點任一泳道可看該方案細節。</p>';$('dtreset').hidden=!SEL}
 function lane(L){
  if(L.sys)return `<div class="row sysh">${L.sys}</div>`;
  const bl=runs(L.b).map(r=>{const cls='r-'+r.r+(r.u===true?' u':r.u==='t'?' t':'');
   const txt=r.x||(r.c.length>1?lab[r.r]+' ×'+r.c.length:lab[r.r]);
   const col=/^(VA|mnt)$/.test(r.r)?'var(--ink)':'var(--on)';
-  return r.c.map(c=>`<div class="blk ${cls}" style="left:${pct(c.s)};width:calc(${pct(c.e)} - ${pct(c.s)})" title="${lab[r.r]} wk ${c.s}–${c.e-1}"></div>`).join('')+`<div class="rl" style="left:${pct(r.s)};width:calc(${pct(r.e)} - ${pct(r.s)});color:${r.r==='mnt'?'var(--amb)':col}">${txt}</div>`}).join('');
+  return r.c.map(c=>`<div class="blk ${cls}" style="left:${pct(c.s)};width:calc(${pct(c.e)} - ${pct(c.s)})" title="${lab[r.r]} wk ${c.s}–${c.e-1}${c.g?'，之後給 G-CSF':''}">${c.g?'<s class="gc">G</s>':''}</div>`).join('')+`<div class="rl" style="left:${pct(r.s)};width:calc(${pct(r.e)} - ${pct(r.s)});color:${r.r==='mnt'?'var(--amb)':col}">${txt}</div>`}).join('');
  const ev=L.ev.map(e=>e.k==='pt'?`<div class="ev pt" style="left:${pct(e.w)}" title="${e.t}">${e.w}</div>`:`<div class="ev ${e.k}${e.u?' u':''}" style="left:${pct(e.s)};width:calc(${pct(e.e)} - ${pct(e.s)})" title="${e.t}">${e.k==='rt'?'RT':'手術'}</div>`).join('');
  const pts=L.ev.filter(e=>e.k!=='pt').length+L.ev.filter(e=>e.k==='pt').length?'<b>'+L.ev.map(e=>e.k==='pt'?'◆'+e.t:e.t).join('；')+'。</b>':'';
  return `<div class="row" data-id="${L.id}"><div class="lab"><b>${L.n}</b><span>${L.d}</span><span class="tag ${L.tag[0]}">${L.tag[1]}</span></div><div class="trk">${bl}${ev}</div><div class="lnote">${pts}${L.note}</div></div>`}
@@ -335,8 +382,9 @@ function lane(L){
 const pctE=w=>((w-1)/W*100);
 function axis(){const t=[1,7,13,19,25,31,37,43,49,55,61,67,73];return `<div class="axis"><div></div><div class="ax">${t.map(w=>`<span style="left:${pctE(w)}%">wk ${w}</span>`).join('')}</div></div>`}
 $('tl').innerHTML=axis()+LANES.map(lane).join('')+axis();
+$('gc1').textContent=GC_COG+' 循環開始條件：'+ST_COG;$('gc2').textContent=GC_EU+' 循環開始條件：'+ST_EU;
 $('unres').innerHTML=UNRES.map(u=>`<li><span class="${u[0]==='r'?'st-r':'st-y'}">${u[0]==='r'?'不上圖':'只附註'}</span>　<b>${u[1]}</b>：${u[2]}</li>`).join('');
-$('refs').innerHTML=REFS.map(r=>`<tr><td>${r[0]}</td><td>${/^NCT/.test(r[1])?r[1]:'PMID '+r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('refs').innerHTML=REFS.map(r=>`<tr><td>${r[0]}</td><td>${/^(NCT|ESCP)/.test(r[1])?r[1]:'PMID '+r[1]}</td><td>${r[2]}</td></tr>`).join('');
 function read(){const x={};for(const k of IDS)x[k]=$(k).value;x.age=x.age===''?null:+x.age;return x}
 function card(sys,r,labels,ver){
  let g;
@@ -355,12 +403,14 @@ function update(){
   html=`<div class="vgrid">${card('COG',a,COGL,false)}${card('EpSSG FaR-RMS（現行）',b,FARL,true)}${card('EpSSG RMS2005（歷史，組織型）',c,R05L,true)}</div>`;
   if(a.g&&b.g)html+=`<div class="bridge">COG 與 EpSSG 的標籤不能互換：FaR-RMS 設計論文寫明 COG ARST1431 中風險族群「類似 EpSSG 高風險」（Chisholm 2024 · PMID 38473359）。</div>`;
   if(a.g)hit=hit.concat(LANE_COG[a.g]);if(b.g)hit=hit.concat(LANE_FAR[b.g]);if(c.g)hit2=LANE_R05[c.g].filter(i=>!hit.includes(i))}
- $('out').innerHTML=html;
+ $('out').innerHTML=html;HITS=[...new Set(hit.concat(hit2))];SEL=null;showDet();
  const any=hit.length+hit2.length>0;
  for(const r of document.querySelectorAll('.row[data-id]')){const id=r.dataset.id;r.classList.toggle('hit',hit.includes(id));r.classList.toggle('hit2',hit2.includes(id));r.classList.toggle('dim',any&&!hit.includes(id)&&!hit2.includes(id))}
  for(const b of document.querySelectorAll('#presets button'))b.setAttribute('aria-pressed',String(PRESETS[+b.dataset.i].v&&IDS.every(k=>String(PRESETS[+b.dataset.i].v[k])===$(k).value)))}
 function load(v){for(const k of IDS)$(k).value=v[k];update()}
 $('presets').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)load(PRESETS[+b.dataset.i].v)});
+$('tl').addEventListener('click',ev=>{const r=ev.target.closest('.row[data-id]');if(!r)return;SEL=r.dataset.id;showDet();$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('dtreset').addEventListener('click',()=>{SEL=null;showDet()});
 $('f').addEventListener('input',update);$('f').addEventListener('change',update);
 load(PRESETS[0].v);
 }
