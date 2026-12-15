@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RMS 風險分層時間軸</title>
+<title>RMS 風險分層時程</title>
 <meta name="claude:search" content="橫紋肌肉瘤風險分層與治療時間軸的臨床教學工具，含各方案每幾週一循環、循環週曆圖、劑量、開始條件、G-CSF 使用時機，以及 dactinomycin 專案進口所需劑數估算與缺藥替代證據。輸入融合狀態、組織型、部位、大小、淋巴結、轉移、IRS 分組與年齡，同時判讀 COG、EpSSG FaR-RMS 與 RMS2005 三套分組並列出每一步的出處，再把對應的治療泳道在同一條週軸上亮起來。像一張可互動的方案流程圖加泳道圖。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
@@ -23,18 +23,18 @@ html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
 .band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
 .in{max-width:1240px;margin:0 auto}
-header.band{background:light-dark(#0C1F26,#0A1316);color:#E6ECEC;padding-bottom:28px}
+header.band{padding-bottom:8px}
 h1{font:900 clamp(30px,4.4vw,46px)/1.08 var(--serif);margin:0 0 10px}
-header p{margin:0;max-width:70ch;color:#C3D0D2}
-.meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:#A3B3B6}
-.meta b{color:#FFFFFF;font-weight:500}
+header p{margin:0;max-width:70ch;color:var(--soft)}
+.meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--soft)}
+.meta b{color:var(--ink);font-weight:500}.meta a{color:var(--pt)}
 h2{font:600 24px/1.25 var(--serif);margin:0 0 6px}
 h3{font-size:16px;margin:0 0 4px}
 .lead{color:var(--soft);margin:0 0 14px;max-width:80ch}
 /* inputs */
 .top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
-form{background:var(--sf);border:1px solid var(--rule);border-radius:6px;padding:16px;display:grid;gap:10px}
+form{display:grid;gap:12px}
 label{display:grid;gap:3px;font-size:14px;font-weight:500}
 label small{font-weight:400;color:var(--soft);font-size:13px}
 select,input{font:16px var(--sans);min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--ctl);color:var(--ink);width:100%}
@@ -45,10 +45,10 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 .presets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sample{font-size:13px;color:var(--soft);margin:-4px 0 10px}
 /* verdicts */
-.err{background:var(--redbg);color:var(--red);border:1px solid var(--red);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-weight:500}
-.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.err{color:var(--red);margin-bottom:12px;font-weight:700}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
 @media(max-width:1100px){.vgrid{grid-template-columns:minmax(0,1fr)}}
-.v{background:var(--sf);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.v{border-top:1px solid var(--rule);padding:12px 0}
 .v .sys{font-size:13px;color:var(--soft)}
 .v .g{font:900 30px/1.15 var(--serif);margin:2px 0 8px}
 .v .g.none{color:var(--red);font-size:22px}
@@ -56,16 +56,16 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 .v ol{margin:0;padding-left:1.3em;font-size:14px;display:grid;gap:5px}
 .v ol span{display:block;font-size:13px;color:var(--soft)}
 .v .miss{margin-top:8px;font-size:14px;color:var(--red)}
-.v .warn{margin-top:8px;font-size:13px;background:var(--ambbg);border-left:3px solid var(--amb);padding:6px 10px}
-.bridge{margin-top:12px;font-size:14px;background:var(--ptbg);border:1px solid var(--pt);border-radius:6px;padding:10px 14px}
+.v .warn{margin-top:6px;font-size:15px}.v .warn::before{content:'⚠ ';color:var(--amb)}
+.bridge{margin-top:6px;font-size:14px;color:var(--soft)}
 /* lanes */
 .scroll{overflow-x:auto}
-.tl{min-width:980px;background:var(--sf);border:1px solid var(--rule);border-radius:6px;padding:12px 14px 16px}
+.tl{min-width:980px;padding:8px 0}
 .row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:center;padding:8px 8px 8px 12px;border-top:1px solid var(--rule2);transition:opacity .15s}
 .row[data-id]{cursor:pointer}
 .row.dim{opacity:.36}
 .gc{position:absolute;right:2px;bottom:1px;font:700 11px/1 var(--sans);text-decoration:none;color:var(--ink);background:#F2C94C;border-radius:2px;padding:1px 3px;z-index:3}
-.dt{background:var(--sf);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin-bottom:14px}
+.dt{border-top:1px solid var(--rule);padding:16px 0}
 .dt h3{font:600 20px/1.3 var(--serif);margin:0 0 10px}.dt h3 span{display:block;font:400 14px var(--sans);color:var(--soft)}
 .dt dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 14px;margin:0 0 12px;font-size:15px}
 .dt dt{font-weight:700;color:var(--pt)}.dt dd{margin:0}
@@ -83,25 +83,22 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 .gbar.on{background:#F2C94C;color:#3A2E00}.gbar.if{border:2px dashed #C9A227;background:transparent}
 .dt details{margin:6px 0 0}.dt summary,.short summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
 .short h3.sh{font:600 17px/1.3 var(--serif);margin:14px 0 6px}
-.calc{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}.calc label{width:9em}.calc p{margin:0 0 10px;font-weight:500}
 #dosesb td small{display:block;font-size:13px;color:var(--soft)}#dosesb tr.on td{background:var(--ptbg)}#dosesb tr.on td:first-child{box-shadow:inset 4px 0 0 var(--pt);padding-left:12px}
 .sg-r>b small.tw{color:var(--red);font-weight:700}
-.short{background:var(--redbg);border:1px solid var(--red);border-radius:6px;padding:4px 16px 10px;margin:0 0 18px}.short summary b{color:var(--red);font-size:17px}.short p{font-size:15px;margin:8px 0}
+.short{border-top:1px solid var(--rule);margin:0 0 18px}.short summary b{color:var(--red);font-size:17px}.short p{font-size:15px;margin:8px 0}
 .dt .src{font-size:13px;color:var(--soft);margin:8px 0 0}
 .gcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
 @media(max-width:800px){.gcmp{grid-template-columns:minmax(0,1fr)}}
-.gcmp div{background:var(--ambbg);border-left:4px solid #C9A227;border-radius:4px;padding:12px 14px;font-size:15px}
+.gcmp div{font-size:15px}
 .gcmp b{display:block;font:600 17px/1.3 var(--serif);margin-bottom:4px}
 #dtreset{font:14px var(--sans);min-height:44px;padding:6px 14px;border:1px solid var(--rule);border-radius:4px;background:var(--sf);color:var(--ink);cursor:pointer;margin-bottom:12px}
-.row.hit{background:var(--ptbg);box-shadow:inset 4px 0 0 var(--pt)}
+.row.hit{box-shadow:inset 4px 0 0 var(--pt)}
 .row.hit2{box-shadow:inset 4px 0 0 var(--amb)}
 .sysh{grid-column:1/-1;font:600 18px/1.3 var(--serif);padding:14px 0 2px;border:0}
 .lab b{display:block;font-size:15px;line-height:1.3}
 .lab span{display:block;font-size:13px;color:var(--soft);line-height:1.35}
 .tag{display:inline-block;font-size:13px;padding:0 6px;border-radius:3px;margin-top:3px}
-.tag.trial{background:var(--ambbg);color:var(--amb);border:1px solid var(--amb)}
-.tag.hist{background:var(--rule2);color:var(--soft)}
-.tag.std{background:var(--ptbg);color:var(--pt);border:1px solid var(--pt)}
+.tag{padding:0}.tag.trial{color:var(--amb)}.tag.hist{color:var(--soft)}.tag.std{color:var(--pt)}
 .trk{position:relative;height:88px}
 .rl{position:absolute;top:0;height:34px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none;z-index:2}
 .blk{position:absolute;top:0;height:34px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border-radius:3px;overflow:hidden;white-space:nowrap;border-right:1px solid var(--sf)}
@@ -112,7 +109,7 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 .r-IVA{background:var(--iva);color:var(--on)}.r-IVADo{background:var(--ivd);color:var(--on)}.r-VDCIE{background:var(--vdc);color:var(--on)}
 .r-mnt{background:var(--ambbg);color:var(--amb);border:1px dashed var(--amb)}
 .ev{position:absolute;top:40px;height:22px;font-size:13px;line-height:20px;white-space:nowrap}
-.ev.rt{background:var(--rust);color:#fff;border-radius:3px;padding:0 6px;overflow:hidden}
+.ev.rt{background:var(--rust);color:light-dark(#fff,#1C1208);border-radius:3px;padding:0 6px;overflow:hidden}
 .ev.rt.u{background:repeating-linear-gradient(135deg,var(--rust) 0 5px,color-mix(in srgb,var(--rust) 60%,var(--sf)) 5px 8px)}
 .ev.sg{border:1.5px solid var(--rust);color:var(--rust);border-radius:3px;padding:0 4px;overflow:hidden}
 .ev.pt{top:64px;color:var(--ink);transform:translateX(-5px)}
@@ -135,87 +132,98 @@ th,td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--rule2);ve
 th{font-weight:500;color:var(--soft)}
 footer{font-size:13px;color:var(--soft)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+/* 新增：按鈕群組、結論列、時程表、缺藥模式、列印 */
+.seg{border:0;margin:0;padding:0;display:grid;gap:4px}.seg legend{font-size:14px;font-weight:500;padding:0;margin-bottom:4px}.seg legend small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.seg>div{display:flex;flex-wrap:wrap;gap:4px}.seg label{display:block;font-weight:400}.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;min-height:40px;padding:8px 12px;border:1px solid var(--soft);border-radius:4px;cursor:pointer;line-height:1.4}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}.seg input:focus-visible+span{outline:3px solid var(--pt);outline-offset:2px}
+.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:10px;border-top:1px solid var(--rule2)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.chk input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+#sum{font:600 19px/1.45 var(--serif);margin:0 0 8px}#sum small{display:block;font:400 14px/1.5 var(--sans);color:var(--soft);margin-top:4px}
+.plan{margin:0 0 26px}.plan h3{font:600 19px/1.3 var(--serif);margin:0 0 2px}.plan .sub{color:var(--red);font-size:15px;margin:4px 0 8px}
+.plan table td:first-child{white-space:nowrap;width:4.5em}.plan table td:nth-child(2){white-space:nowrap;width:6.5em;color:var(--soft)}
+.plan .dA{color:var(--red);font-size:13px;font-weight:700;margin-left:6px}.plan .ge{color:var(--amb);font-size:13px;font-weight:700;margin-left:6px}.plan .evt{color:var(--rust)}
+.dose{font-size:14px;color:var(--soft);margin:8px 0 0}.dose b{color:var(--ink);font-weight:500}
+.pbar{display:flex;gap:10px;align-items:center;margin:0 0 14px}.pbar button,#dtreset{font:14px var(--sans);min-height:44px;padding:6px 14px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+details.lanes>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 20px/1.3 var(--serif)}
+.nodact .blk.r-VAC,.nodact .blk.r-VA,.nodact .blk.r-IVA,.nodact .blk.r-IVADo{outline:2px solid var(--red);outline-offset:-2px}
+@media(max-width:600px){.opt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media print{:root{color-scheme:light}body{background:#fff;color:#000;font-size:12pt}.np{display:none!important}.band{padding:8px 0}.plan{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){.row{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band"><div class="in">
-<h1>RMS 風險分層 → 治療時間軸</h1>
-<p>輸入病灶資料，三套分組（COG、EpSSG FaR-RMS、EpSSG RMS2005）同時判讀並列出每一步的依據；對應的治療泳道在同一條線性週軸上亮起來。資料不齊時寧可顯示「無法分組」，不替你猜。</p>
-<div class="meta"><span>依據 <b>15 篇 PMID、ARST1431 protocol、ESCP 2023 指引</b>，Europe PMC 往返核實</span><span>PMID 查證日 <b>2026-12-14</b></span><span>更新 <b>2026-12-14</b></span><span><a href="../" style="color:#9FD6DA">onco-tools 首頁</a></span></div>
+<h1>RMS 風險分層 → 治療時程</h1>
+<p>三套分組同時判讀，列出對應方案、每週時程與劑量。教學速查，非處方依據。</p>
+<div class="meta np"><span>依據 <b>PMID 查證 2026-12-14</b>（Europe PMC 往返）、ARST1431 protocol、ESCP 2023</span><span>更新 <b>2026-12-15</b></span><span><a href="../">onco-tools 首頁</a></span></div>
 </div></header>
 
 <section class="band"><div class="in top">
-<div>
+<div class="np">
 <h2>病灶資料</h2>
 <div class="presets" id="presets"></div>
-<p class="sample">預設為示範病例，非真實病人；輸入只在本頁計算，不儲存、不上傳。</p>
+<p class="sample">預設為示範病例；輸入不儲存、不上傳。</p>
 <form id="f" autocomplete="off">
-<div class="two">
-<label>FOXO1 融合<select id="fus"><option value="neg">陰性</option><option value="pos">陽性</option><option value="unk">未檢</option></select></label>
-<label>組織型<select id="his"><option value="emb">胚胎型（含梭形、葡萄狀）</option><option value="alv">肺泡型</option><option value="unk">未定</option></select></label>
-</div>
-<label>原發部位<small>有利或不利由各體系自行判定</small><select id="site"></select></label>
-<div class="two">
-<label>最大徑<select id="size"><option value="le5">≤ 5 cm</option><option value="gt5">&gt; 5 cm</option><option value="unk">無法評估</option></select></label>
+<fieldset class="seg"><legend>FOXO1 融合</legend><div><label><input type="radio" name="fus" value="neg"><span>陰性</span></label><label><input type="radio" name="fus" value="pos"><span>陽性</span></label><label><input type="radio" name="fus" value="unk"><span>未檢</span></label></div></fieldset>
+<fieldset class="seg"><legend>組織型</legend><div><label><input type="radio" name="his" value="emb"><span>胚胎型</span></label><label><input type="radio" name="his" value="ssc"><span>梭形／硬化型</span></label><label><input type="radio" name="his" value="alv"><span>肺泡型</span></label><label><input type="radio" name="his" value="plm"><span>多形性</span></label><label><input type="radio" name="his" value="unk"><span>未定</span></label></div></fieldset>
+<label>原發部位<select id="site"></select></label>
+<fieldset class="seg"><legend>最大徑</legend><div><label><input type="radio" name="size" value="le5"><span>≤ 5 cm</span></label><label><input type="radio" name="size" value="gt5"><span>&gt; 5 cm</span></label><label><input type="radio" name="size" value="unk"><span>無法評估</span></label></div></fieldset>
+<div class="two"><fieldset class="seg"><legend>淋巴結</legend><div><label><input type="radio" name="n" value="n0"><span>N0</span></label><label><input type="radio" name="n" value="n1"><span>N1</span></label><label><input type="radio" name="n" value="unk"><span>未評估</span></label></div></fieldset><fieldset class="seg"><legend>遠處轉移</legend><div><label><input type="radio" name="m" value="m0"><span>M0</span></label><label><input type="radio" name="m" value="m1"><span>M1</span></label><label><input type="radio" name="m" value="unk"><span>未評估</span></label></div></fieldset></div>
+<fieldset class="seg"><legend>IRS 臨床分組<small>看第一次手術後；I 完整切除・II 鏡下殘留或淋巴結已切・III 切片或肉眼殘留・IV 轉移</small></legend><div><label><input type="radio" name="irs" value="1"><span>I</span></label><label><input type="radio" name="irs" value="2"><span>II</span></label><label><input type="radio" name="irs" value="3"><span>III</span></label><label><input type="radio" name="irs" value="4"><span>IV</span></label><label><input type="radio" name="irs" value="unk"><span>未定</span></label></div></fieldset>
+<fieldset class="seg"><legend>MYOD1／TP53</legend><div><label><input type="radio" name="myod" value="wt"><span>皆野生型</span></label><label><input type="radio" name="myod" value="mut"><span>任一突變</span></label><label><input type="radio" name="myod" value="unk"><span>未檢</span></label></div></fieldset>
 <label>年齡（歲）<input id="age" type="number" inputmode="decimal" min="0" max="99" step="0.1"></label>
-</div>
-<div class="two">
-<label>區域淋巴結<select id="n"><option value="n0">N0</option><option value="n1">N1</option><option value="unk">未評估</option></select></label>
-<label>遠處轉移<select id="m"><option value="m0">M0</option><option value="m1">M1</option><option value="unk">未評估</option></select></label>
-</div>
-<label>IRS 臨床分組<small>看第一次手術後；延遲切除不改分組</small><select id="irs"><option value="1">I：完整切除、淋巴結未受侵</option><option value="2">II：鏡下殘留或受侵淋巴結已切除</option><option value="3">III：僅切片或肉眼殘留</option><option value="4">IV：診斷時遠端轉移</option><option value="unk">未定（尚未手術或病理未出）</option></select></label>
-<label>MYOD1 / TP53<small>COG 低風險需兩者皆野生型</small><select id="myod"><option value="wt">皆野生型</option><option value="mut">任一突變</option><option value="unk">未檢</option></select></label>
+<div class="opt"><label>體重 kg<input id="dw" type="number" inputmode="decimal" min="1" max="200" step="0.1"></label><label>身高 cm<input id="dh" type="number" inputmode="decimal" min="40" max="220" step="1"></label><label>開始日<input id="sd" type="date"></label></div>
+<label class="chk"><input type="checkbox" id="nodact">拿不到 dactinomycin（顯示替代）</label>
 </form>
 </div>
 <div>
-<h2>分組判讀</h2>
-<p class="lead">每一步附出處。同一個字母在 FaR-RMS 與 RMS2005 代表不同族群，三套的「風險」標籤也不能互換。</p>
+<h2 class="np">分組判讀</h2>
+<p id="inp" class="sample"></p>
+<p id="sum"></p>
 <div id="out"></div>
 </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="in">
-<h2>治療泳道：同一條週軸，wk 1–76</h2>
-<p class="lead">每格一個循環，寬度＝循環長度。斜線＝推導或僅有登錄層級出處；直條紋＝試驗中的延伸臂。亮起的泳道＝目前輸入的分組（藍框 COG／FaR-RMS，黃框 RMS2005）。</p>
+<section class="band" style="padding-top:0" id="plan"><div class="in">
+<h2>治療時程</h2>
+<div class="pbar np"><button type="button" id="prt">列印計畫單</button><span class="sample" id="planhint"></span></div>
+<div id="plans"></div>
+<details class="lanes np" id="lanes"><summary>全部方案泳道圖（wk 1–76）</summary>
+<p class="lead">點泳道看該方案細節。斜線＝推導；直條紋＝試驗中延伸臂；左側色線＝目前分組（藍 COG／FaR-RMS，黃 RMS2005）。</p>
 <div class="scroll"><div class="tl" id="tl"></div></div>
 <div class="key">
-<span><em class="r-VAC"></em>VAC</span><span><em class="r-VI"></em>VI</span><span><em class="r-VA"></em>VA</span><span><em class="r-IVA"></em>IVA</span><span><em class="r-IVADo"></em>IVADo</span><span><em class="r-VDCIE"></em>VDC/IE</span><span><em class="r-mnt"></em>維持</span><span><em style="background:var(--rust)"></em>放療</span><span>◆ 評估或決策點</span><span><s class="gc" style="position:static">G</s> 該循環後給 G-CSF</span><span>點泳道看療程細節</span>
+<span><em class="r-VAC"></em>VAC</span><span><em class="r-VI"></em>VI</span><span><em class="r-VA"></em>VA</span><span><em class="r-IVA"></em>IVA</span><span><em class="r-IVADo"></em>IVADo</span><span><em class="r-VDCIE"></em>VDC/IE</span><span><em class="r-mnt"></em>維持</span><span><em style="background:var(--rust)"></em>放療</span><span>◆ 評估</span><span><s class="gc" style="position:static">G</s> 之後給 G-CSF</span>
 </div>
+</details>
 </div></section>
 
-<section class="band" style="padding-top:0" id="detail"><div class="in">
-<h2>療程細節：每幾週一次、何時給 G-CSF</h2>
-<p class="lead">預設顯示目前分組對應的方案；點上方任一泳道可單看該方案。</p>
-<div class="gcmp"><div><b>COG：VAC 後常規給</b><span id="gc1"></span></div><div><b>EpSSG：不常規預防，出事後才加</b><span id="gc2"></span></div></div>
-<details class="short" id="short" open><summary><b>Dactinomycin：台灣需專案進口、自費</b>可美淨（Cosmegen）國內藥證 2013-02-04 已註銷，供貨不穩</summary>
-<p>國內無藥證（衛署藥輸字第 019289 號已註銷），須向衛福部申請專案進口，病人自費。<b>排定含 dactinomycin 的療程前，先向藥劑部確認庫存與到貨時程，並依下方劑數提早申請。</b>國際上，截至 2026-12-14 FDA、ASHP、EMA 公開清單查無現行缺藥；USP 把 dactinomycin 列為兒童腫瘤關鍵藥（該類必要藥 74% 自 2016 年起至少缺過一次）。</p>
+<section class="band np" style="padding-top:0" id="detail"><div class="in">
+<h2>療程細節</h2>
+<div class="gcmp"><div><b>G-CSF：COG 在 VAC 後常規給</b><span id="gc1"></span></div><div><b>G-CSF：EpSSG 不常規預防</b><span id="gc2"></span></div></div>
+<details class="short" id="short"><summary><b>Dactinomycin：台灣需專案進口、自費</b></summary>
+<p>國內藥證已註銷（衛署藥輸字第 019289 號，2013-02-04），須向衛福部申請專案進口、病人自費。<b>排定療程前先向藥劑部確認庫存，依下表劑數提早申請。</b></p>
 <h3 class="sh">整個療程要幾劑、幾瓶</h3>
-<div class="calc"><label>體重（kg）<input id="dw" type="number" inputmode="decimal" min="1" max="200" step="0.1" value="20"></label><label>身高（cm）<input id="dh" type="number" inputmode="decimal" min="40" max="220" step="1" value="115"></label><p id="dbsa"></p></div>
-<p class="sample">預設為示範數值。以 0.5 mg／瓶、每劑另開新瓶估算（未計分瓶共用）；COG 0.05 mg/kg（≥14 kg，上限 2.5 mg，<14 kg 依 protocol 表），EpSSG 1.5 mg/m²（上限 2 mg）。</p>
+<p id="dbsa"></p>
+<p class="sample">0.5 mg／瓶、每劑開新瓶；COG 0.05 mg/kg（≥14 kg，上限 2.5 mg），EpSSG 1.5 mg/m²（上限 2 mg）。體重身高在上方輸入。</p>
 <div class="scroll"><table class="stack"><thead><tr><th>方案</th><th>劑數</th><th>每劑</th><th>整個療程</th></tr></thead><tbody id="dosesb"></tbody></table></div>
 <h3 class="sh">缺藥時的替代</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>情境</th><th>選項</th><th>證據與代價</th></tr></thead><tbody id="shortb"></tbody></table></div>
-<p>原則：先保住沒有替代方案、以治癒為目標的病人（Wilms、低風險 RMS）；有等效選項者（非轉移型可用 VIE）才考慮換方案。此表依試驗證據整理，<b>不是</b> COG 或 SIOPE 的官方缺藥建議（查無）。</p></details>
+<p>先保住沒有替代的病人（Wilms、低風險 RMS）。本表依試驗證據整理，<b>不是</b> COG 或 SIOPE 官方缺藥建議（查無）。</p></details>
 <button type="button" id="dtreset" hidden>回到目前分組</button>
 <div id="dtl"></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="in cols">
-<div>
-<h2>沒畫上圖或只附註的項目</h2>
-<p class="lead">查無原文、試驗中無結果，或各方案不同不能混用。</p>
-<ol class="list" id="unres"></ol>
-</div>
-<div>
-<h2>依據</h2>
-<div class="scroll"><table class="stack"><thead><tr><th>研究</th><th>PMID / 登錄</th><th>本頁用途</th></tr></thead><tbody id="refs"></tbody></table></div>
-</div>
+<section class="band np" style="padding-top:0"><div class="in">
+<details><summary class="lanes" style="cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 20px/1.3 var(--serif)">未上圖項目與依據</summary>
+<div class="cols">
+<div><ol class="list" id="unres"></ol></div>
+<div><div class="scroll"><table class="stack"><thead><tr><th>研究</th><th>PMID / 登錄</th><th>本頁用途</th></tr></thead><tbody id="refs"></tbody></table></div></div>
+</div></details>
 </div></section>
 
-<footer class="band" style="padding-top:0"><div class="in">教學速查，非處方依據；劑量與時程以院內 protocol 與藥師覆核為準。週次以「循環數 × 循環長度」繪製，出處自寫的週數（22、24、46、48 週等）數法不同，只作標籤。</div></footer>
-
+<footer class="band" style="padding-top:0"><div class="in">教學速查，非處方依據；劑量與時程以院內 protocol 與藥師覆核為準。週次＝循環數 × 循環長度。</div></footer>
 <script id="engine">
 // ===== 分類引擎（純函式；tests/test_engine.mjs 直接從本檔抽出執行）=====
 const P={had:'Haduong 2022 · PMID 35129294',crane:'Crane 2022 · PMID 35253352',gupta:'Gupta 2024 · PMID 38936378',w17:'Walterhouse 2017 · PMID 28211936',chis:'Chisholm 2024 · PMID 38473359',ds:'De Salvo 2024 · PMID 38400828',r2032:'ARST2032 · NCT05304585',r2031:'ARST2031 · NCT04994132'};
@@ -238,7 +246,7 @@ function check(x){const e=[];
  if(x.age!=null&&(x.age<0||x.age>99))e.push('年齡超出範圍');
  return e}
 function R(g,st,miss,warn,extra){return Object.assign({g,st,miss,warn},extra||{})}
-function cog(x){const st=[],miss=[],warn=[];
+function cog0(x){const st=[],miss=[],warn=[];
  if(x.m==='unk')miss.push('遠處轉移評估');
  if(x.irs==='unk')miss.push('IRS 臨床分組');
  if(x.fus==='unk')miss.push('FOXO1 融合狀態（COG 現行不以組織型代替）');
@@ -275,7 +283,7 @@ function cog(x){const st=[],miss=[],warn=[];
    warn.push('來源未把此組命名為某一風險組；Regimen M 週數兩來源不一（12–13 循環 vs 42 週），故不畫泳道');return R('M',st,miss,warn)}
   st.push(['MYOD1、TP53 皆野生型 → 維持'+COGL[g],P.had])}
  return R(g,st,miss,warn)}
-function far(x){const st=[],miss=[],warn=[];
+function far0(x){const st=[],miss=[],warn=[];
  if(x.m==='unk')miss.push('遠處轉移評估');
  if(x.irs==='unk')miss.push('IRS 臨床分組');
  if(miss.length)return R(null,st,miss,warn);
@@ -283,7 +291,7 @@ function far(x){const st=[],miss=[],warn=[];
  let fp;
  if(x.fus==='pos')fp=true;else if(x.fus==='neg')fp=false;
  else if(x.his==='alv'){fp=true;st.push(['融合未檢：肺泡型視為陽性',P.chis])}
- else if(x.his==='emb'){fp=false;st.push(['融合未檢：非肺泡型視為陰性',P.chis])}
+ else if(x.his==='emb'||x.his==='ssc'){fp=false;st.push(['融合未檢：非肺泡型視為陰性',P.chis])}
  else{miss.push('融合狀態或組織型');return R(null,st,miss,warn)}
  if(x.n==='unk'){miss.push('區域淋巴結');return R(null,st,miss,warn)}
  if(fp){if(x.n==='n1'){st.push(['融合陽性＋IRS II／III＋N1 → G 極高風險',P.chis]);return R('G',st,miss,warn)}
@@ -299,13 +307,14 @@ function far(x){const st=[],miss=[],warn=[];
   return R('B',st,miss,warn)}
  if(SITES[x.site].far){st.push([SITES[x.site].n+'為 FaR-RMS 有利部位；融合陰性＋IRS II／III＋N0 → C 標準風險',P.chis]);return R('C',st,miss,warn)}
  st.push([SITES[x.site].n+'為 FaR-RMS 不利部位；融合陰性＋IRS II／III＋N0 → D 高風險（舊 D、E 合併）',P.chis]);return R('D',st,miss,warn)}
-function r05(x){const st=[],miss=[],warn=[];
+function r050(x){const st=[],miss=[],warn=[];
  if(x.m==='m1'||x.irs==='4')return R(null,st,miss,warn,{na:true});
  if(x.m==='unk')miss.push('遠處轉移評估');
  if(x.irs==='unk')miss.push('IRS 臨床分組');
  if(x.his==='unk')miss.push('組織型（RMS2005 以組織型分組）');
  if(x.n==='unk')miss.push('區域淋巴結');
  if(miss.length)return R(null,st,miss,warn);
+ if(x.his==='ssc')warn.push('RMS2005 有利組織型明列梭形；硬化型未明列，此處比照梭形');
  if(x.his==='alv'){if(x.n==='n1'){st.push(['肺泡型＋IRS II／III＋N1 → H 極高風險',P.ds]);return R('H',st,miss,warn)}
   st.push(['肺泡型＋IRS I–III＋N0 → G 高風險',P.ds]);return R('G',st,miss,warn)}
  if(x.n==='n1'){st.push(['有利組織型＋N1 → F 高風險',P.ds]);return R('F',st,miss,warn)}
@@ -318,6 +327,22 @@ function r05(x){const st=[],miss=[],warn=[];
  if(x.site==='bil')warn.push('RMS2005 有利部位清單不含膽道，此處歸不利（其他部位）');
  if(x.size==='le5'&&x.age<10){st.push([SITES[x.site].n+'為 RMS2005 不利部位；大小與年齡皆有利 → D 標準風險',P.ds]);return R('D',st,miss,warn)}
  st.push([SITES[x.site].n+'為 RMS2005 不利部位；大小或年齡不利 → E 高風險',P.ds]);return R('E',st,miss,warn)}
+const PLM=x=>x.his==='plm'?R(null,[],[],[],{na:true,nat:'不適用：多形性 RMS 依成人軟組織肉瘤處理'}):null;
+function mol(r,x,sys){if(r.na)return r;
+ if(sys==='cog'&&x.myod==='mut'&&r.g!=='M')r.warn.push('MYOD1／TP53 突變：COG 只對低風險組有規定（退出低風險、改走強化方案，試驗中）；本組無額外規定');
+ if(sys==='cog'&&x.his==='ssc'&&x.myod==='unk')r.warn.push('梭形／硬化型：COG 低風險需 MYOD1 野生型，宜檢測');
+ return r}
+const cog=x=>PLM(x)||mol(cog0(x),x,'cog'),far=x=>PLM(x)||far0(x),r05=x=>PLM(x)||r050(x);
+// 每劑劑量：上限依藥物，不靠標籤文字；<1 歲或 <10 kg 一律依 protocol
+function mgOf(l,P){if(!P||!(P.w>0))return null;const m=l.match(/([\d,.]+)\s*(mg|g|µg)\/(m²|kg)/);if(!m)return null;
+ if((P.age!=null&&P.age<1)||P.w<10)return '依 protocol（<1 歲或 <10 kg）';
+ if(m[3]==='m²'&&!(P.bsa>0))return '需身高';
+ if(/Dactinomycin/.test(l)&&m[3]==='kg'&&P.w<14)return '依 protocol（<14 kg）';
+ let v=parseFloat(m[1].replace(/,/g,''))*(m[3]==='kg'?P.w:P.bsa);if(m[2]==='g')v*=1000;
+ const lc=l.match(/上限\s*([\d.]+)\s*mg/);
+ const c=/Vincristine/.test(l)?2:/Dactinomycin/.test(l)?(m[3]==='kg'?2.5:2):lc?+lc[1]:null;
+ if(c!=null&&v>c)v=c;
+ return v>=1000?(v/1000).toFixed(2)+' g':v.toFixed(v<10?2:v<100?1:0)+' mg'}
 const LANE_COG={VLR:['cog-vlr','cog-lr'],LR:['cog-lr'],IR:['cog-ir'],HR:['cog-hr31','cog-hr0431'],M:[]};
 const LANE_FAR={A:['eu-a'],B:['eu-b'],C:['eu-c'],D:['eu-hr'],E:['eu-hr'],F:['eu-hr'],G:['eu-g'],H:['eu-h']};
 const LANE_R05={A:['eu-a'],B:['eu-b'],C:['eu-c'],D:['eu-c'],E:['eu-hr'],F:['eu-hr'],G:['eu-hr'],H:['eu-g']};
@@ -439,7 +464,7 @@ const SHORT=[
  ['非轉移型，需要三藥方案','VIE（vincristine＋ifosfamide＋etoposide）','IRS-IV 隨機試驗（Crist 2001，PMID 11408506，883 人）3 年 FFS：VAC 75%、VAI 77%、VIE 77%（P=.42）。唯一完全不含 dactinomycin 且有隨機等效證據的方案；代價是 ifosfamide 腎毒性、etoposide 次發性白血病，且為 1990 年代試驗。'],
  ['COG 中風險（VAC/VI）','VI 循環本來就不含 dactinomycin','ARST0531 證實 VAC/VI 不劣於 VAC，dactinomycin 用量約少一半；「全部 VAC 改成 VI」未經試驗。'],
  ['低風險（VA、VAC→VA）','沒有有證據的替代','治癒主要靠 dactinomycin，拿掉只剩 vincristine；缺藥時應優先保留給這群病人。'],
- ['EpSSG（IVA、IVADo）','沒有現成的替代方案','每個循環都含 dactinomycin；ESCP 只寫了反方向規則（心毒性時以 dactinomycin 補回省略的 doxorubicin）。'],
+ ['EpSSG（IVA、IVADo）','非轉移：A 換 E，即 VIE（IRS-IV）；轉移：無等效證據','VIE 等效證據只來自 IRS-IV 非轉移兒童，劑量照 IRS-IV、不照 EpSSG。轉移型只有 ARST0431 單臂歷史資料用過 VDC/IE（3 年 EFS 38%），不是等效證據。'],
  ['Wilms 腫瘤','查不到有證據的替代','EE4A、DD4A 都以 vincristine＋dactinomycin 為骨幹。']];
 function det(id){const L=LANES.find(l=>l.id===id),D=DETAIL[id];if(!L||!D)return '';
  const sc=(LSCH[id]||[]).map(sch).join('');
@@ -459,37 +484,77 @@ function lane(L){
 const pctE=w=>((w-1)/W*100);
 function axis(){const t=[1,7,13,19,25,31,37,43,49,55,61,67,73];return `<div class="axis"><div></div><div class="ax">${t.map(w=>`<span style="left:${pctE(w)}%">wk ${w}</span>`).join('')}</div></div>`}
 $('tl').innerHTML=axis()+LANES.map(lane).join('')+axis();
-doses();$('dw').addEventListener('input',doses);$('dh').addEventListener('input',doses);
+doses();
 $('shortb').innerHTML=SHORT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 $('gc1').textContent=GC_COG+' 循環開始條件：'+ST_COG;$('gc2').textContent=GC_EU+' 循環開始條件：'+ST_EU;
 $('unres').innerHTML=UNRES.map(u=>`<li><span class="${u[0]==='r'?'st-r':'st-y'}">${u[0]==='r'?'不上圖':'只附註'}</span>　<b>${u[1]}</b>：${u[2]}</li>`).join('');
 $('refs').innerHTML=REFS.map(r=>`<tr><td>${r[0]}</td><td>${/^(NCT|ESCP)/.test(r[1])?r[1]:'PMID '+r[1]}</td><td>${r[2]}</td></tr>`).join('');
-function read(){const x={};for(const k of IDS)x[k]=$(k).value;x.age=x.age===''?null:+x.age;return x}
+const getV=k=>{const e=$(k);if(e)return e.value;const r=document.querySelector(`input[name="${k}"]:checked`);return r?r.value:''};
+const setV=(k,v)=>{const e=$(k);if(e){e.value=v;return}const r=document.querySelector(`input[name="${k}"][value="${v}"]`);if(r)r.checked=true};
+function read(){const x={};for(const k of IDS)x[k]=getV(k);x.age=x.age===''?null:+x.age;return x}
 function card(sys,r,labels,ver){
  let g;
- if(r.na)g=`<div class="g na">不適用（RMS2005 只收非轉移）</div>`;
+ if(r.na)g=`<div class="g na">${r.nat||'不適用（RMS2005 只收非轉移）'}</div>`;
  else if(r.g)g=`<div class="g">${ver?esc(r.g)+' · ':''}${labels[r.g]}</div>`;
  else g=`<div class="g none">無法分組${r.prov?'（暫為'+labels[r.prov]+'）':''}</div>`;
  const st=r.st.length?`<ol>${r.st.map(s=>`<li>${esc(s[0])}<span>${esc(s[1])}</span></li>`).join('')}</ol>`:'';
  const ms=r.miss.length?`<div class="miss">缺：${r.miss.map(esc).join('、')}</div>`:'';
  const w=r.warn.map(t=>`<div class="warn">${esc(t)}</div>`).join('');
  return `<div class="v"><div class="sys">${sys}</div>${g}${st}${ms}${w}</div>`}
+let SUMG=[];
+const DACT=new Set(['VAC','VA','IVA','IVADo']);
+const SUB0='無有證據的替代；低風險治癒靠 dactinomycin，應優先申請專案進口。';
+const SUBV='IVA 期：非轉移可改 VIE（IRS-IV 中與 VAC 無顯著差異；劑量照 IRS-IV）。';
+const SUB={'cog-vlr':SUB0,'cog-lr':SUB0,'eu-a':SUB0,
+ 'cog-ir':'VI 循環本來就不含 A。VAC 循環全改 VI 未經試驗；非轉移者可考慮 VIE（IRS-IV）。',
+ 'cog-hr31':'VIE 證據只限非轉移；ARST0431 用過 VDC/IE（單臂歷史，非等效證據）。',
+ 'cog-hr0431':'只有 wk 38–44 的 VAC 區段含 A。',
+ 'eu-b':SUBV+'VA 期無直接證據，由團隊決定。','eu-c':SUBV+'VA 期無直接證據，由團隊決定。',
+ 'eu-hr':SUBV+'維持期不含 A。','eu-g':'IVADo／IVA 期：非轉移可改 VIE（IRS-IV）。維持期不含 A。',
+ 'eu-h':'轉移型：VIE 無轉移病人證據；ARST0431 用過 VDC/IE（單臂歷史，非等效證據）。維持期不含 A。'};
+const WD='日一二三四五六';const SYSN=id=>(id.startsWith('cog')?'COG ':'EpSSG ');
+function wdate(w){const v=$('sd').value;if(!v)return '';const d=new Date(v+'T00:00');d.setDate(d.getDate()+(w-1)*7);const y=d.getFullYear()!==new Date(v+'T00:00').getFullYear()?d.getFullYear()+'/':'';return `${y}${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`}
+function bsaW(){const w=parseFloat($('dw').value),h=parseFloat($('dh').value),a=$('age').value;return w>0?{w,bsa:h>0?Math.sqrt(w*h/3600):null,age:a===''?null:+a}:null}
+function planOf(id){const L=LANES.find(l=>l.id===id);if(!L)return '';
+ const nod=$('nodact').checked,it=[];const cnt={};
+ for(const c of L.b){const k=c.x||lab[c.r];cnt[k]=(cnt[k]||0)+1;
+  it.push({w:c.s,o:0,t:c.x?`${c.x}（wk ${c.s}–${c.e-1}）`:`${lab[c.r]} ${cnt[k]}${c.u==='t'?'（試驗中延伸）':c.u===true?'（推導）':''}`,g:c.g,a:DACT.has(c.r)&&!(id==='cog-hr31'&&(cnt[k]===6||cnt[k]===7))})}
+ for(const e of L.ev){if(e.k==='pt')it.push({w:e.w,o:1,t:'◆ '+e.t.replace(/^wk \d+\s*/,''),ev:1});else it.push({w:Math.floor(e.s),o:1,t:e.t,ev:1})}
+ it.sort((p,q)=>p.w-q.w||p.o-q.o);
+ const P=bsaW(),seen=new Set(),drugs=(LSCH[id]||[]).flatMap(k=>SCH[k].rows.map(r=>r[0])).filter(l=>/\d/.test(l)&&!seen.has(l.replace(/（.*?）|[\d,.]+.*$/g,'').trim())&&seen.add(l.replace(/（.*?）|[\d,.]+.*$/g,'').trim()));
+ const ds=P&&drugs.length?`<p class="dose">每劑（${P.bsa?'BSA '+P.bsa.toFixed(2)+' m²、':''}${P.w} kg）：${drugs.map(l=>`${esc(l.replace(/（.*?）/g,''))} → <b>${mgOf(l,P)??'—'}</b>`).join('；')}</p>`:'';
+ const bp=id==='eu-c'&&getV('site')==='bp'?'<p class="sub" style="color:var(--ink)">膀胱／前列腺：不論有無 RT 一律 IVA×9（下表為有 RT 的 IVA×5→VA×4）。</p>':'';
+ const ds2=P&&!drugs.length?'<p class="dose">此方案公開資料無完整劑量表，依 protocol。</p>':'';
+ const sub=nod&&SUB[id]?`<p class="sub">缺 dactinomycin：${SUB[id]}</p>`:'';
+ return `<div class="plan"><h3>${SYSN(id)+L.n}</h3><p class="sample">${L.d}</p>${bp}${sub}<div class="scroll"><table><tbody>${it.map(r=>`<tr><td>wk ${r.w}</td><td>${wdate(r.w)}</td><td${r.ev?' class="evt"':''}>${esc(r.t)}${r.g?'<span class="ge">G-CSF</span>':''}${r.a&&nod?'<span class="dA">含 A</span>':''}</td></tr>`).join('')}</tbody></table></div>${ds}${ds2}</div>`}
+function plans(){$('plans').innerHTML=HITS.length?HITS.map(planOf).join(''):'<p class="lead">目前輸入無法分組，沒有對應方案。</p>';
+ $('planhint').textContent=($('sd').value?'':'輸入開始日可換成實際日期；')+(bsaW()?'':'輸入體重身高可算每劑劑量。');
+ document.body.classList.toggle('nodact',$('nodact').checked)}
+function summary(x){$('inp').textContent='輸入：'+[...document.querySelectorAll('#f fieldset')].map(f=>{const c=f.querySelector('input:checked');return f.querySelector('legend').firstChild.textContent.trim()+' '+(c?c.nextElementSibling.textContent:'—')}).concat(['部位 '+$('site').selectedOptions[0].text,'年齡 '+($('age').value||'—')]).join('・');const L=HITS.map(i=>LANES.find(l=>l.id===i)).filter(Boolean);
+ const nx=L.length?L[0].ev.slice(0,2).map(e=>`wk ${e.w??Math.floor(e.s)} ${e.t.replace(/wk \d+\s*/,'')}`).join('；'):'';
+ const adult=x.age!=null&&x.age>=18?'<small>成人：本頁分組與方案主要來自兒童試驗，成人適用性需另評估。</small>':'';
+ $('sum').innerHTML=SUMG.length?`${SUMG.join('・')}<small>方案：${L.map(l=>SYSN(l.id)+l.n).join('；')||'—'}${nx?'。下一步：'+nx:''}</small>${adult}`:(x.his==='plm'?'多形性 RMS：本頁不適用，見 <a href="../sarcoma/">軟組織肉瘤</a>':'資料不足或矛盾，無法分組')+adult}
 function update(){
  const x=read(),e=check(x);
- let hit=[],hit2=[],html='';
+ let hit=[],hit2=[],html='';SUMG=[];
  if(e.length){html=`<div class="err">輸入矛盾，先修正：${e.map(esc).join('；')}</div>`}
  else{const a=cog(x),b=far(x),c=r05(x);
   html=`<div class="vgrid">${card('COG',a,COGL,false)}${card('EpSSG FaR-RMS（現行）',b,FARL,true)}${card('EpSSG RMS2005（歷史，組織型）',c,R05L,true)}</div>`;
-  if(a.g&&b.g)html+=`<div class="bridge">COG 與 EpSSG 的標籤不能互換：FaR-RMS 設計論文寫明 COG ARST1431 中風險族群「類似 EpSSG 高風險」（Chisholm 2024 · PMID 38473359）。</div>`;
+  if(a.g&&b.g)html+=`<div class="bridge">標籤不能互換：COG 中風險約等於 EpSSG 高風險（Chisholm 2024 · PMID 38473359）；同一字母在 FaR-RMS 與 RMS2005 指不同族群。</div>`;
+  SUMG=[a.g?'COG '+COGL[a.g]:null,b.g?'FaR-RMS '+b.g+' '+FARL[b.g]:null,c.g?'RMS2005 '+c.g+' '+R05L[c.g]:null].filter(Boolean);
   if(a.g)hit=hit.concat(LANE_COG[a.g]);if(b.g)hit=hit.concat(LANE_FAR[b.g]);if(c.g)hit2=LANE_R05[c.g].filter(i=>!hit.includes(i))}
- $('out').innerHTML=html;HITS=[...new Set(hit.concat(hit2))];SEL=null;showDet();if(typeof markDoseRows==='function'&&$('dosesb').children.length)markDoseRows();
+ if(e.length)SUMG=[];
+ $('out').innerHTML=html;HITS=[...new Set(hit.concat(hit2))];summary(x);plans();doses();SEL=null;showDet();if(typeof markDoseRows==='function'&&$('dosesb').children.length)markDoseRows();
  const any=hit.length+hit2.length>0;
  for(const r of document.querySelectorAll('.row[data-id]')){const id=r.dataset.id;r.classList.toggle('hit',hit.includes(id));r.classList.toggle('hit2',hit2.includes(id));r.classList.toggle('dim',any&&!hit.includes(id)&&!hit2.includes(id))}
- for(const b of document.querySelectorAll('#presets button'))b.setAttribute('aria-pressed',String(PRESETS[+b.dataset.i].v&&IDS.every(k=>String(PRESETS[+b.dataset.i].v[k])===$(k).value)))}
-function load(v){for(const k of IDS)$(k).value=v[k];update()}
+ for(const b of document.querySelectorAll('#presets button'))b.setAttribute('aria-pressed',String(PRESETS[+b.dataset.i].v&&IDS.every(k=>String(PRESETS[+b.dataset.i].v[k])===getV(k))))}
+function load(v){for(const k of IDS)setV(k,v[k]);update()}
 $('presets').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)load(PRESETS[+b.dataset.i].v)});
 $('tl').addEventListener('click',ev=>{const r=ev.target.closest('.row[data-id]');if(!r)return;SEL=r.dataset.id;showDet();$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('dtreset').addEventListener('click',()=>{SEL=null;showDet()});
+$('prt').addEventListener('click',()=>print());
+$('nodact').addEventListener('change',()=>{$('short').open=$('nodact').checked});
+if(matchMedia('(min-width:900px)').matches)$('lanes').open=true;
 $('f').addEventListener('input',update);$('f').addEventListener('change',update);
 load(PRESETS[0].v);
 }
