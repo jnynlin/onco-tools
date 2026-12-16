@@ -157,7 +157,7 @@ details.lanes>summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 <header class="band"><div class="in">
 <h1>RMS 風險分層 → 治療時程</h1>
 <p>三套分組同時判讀，列出對應方案、每週時程與劑量。教學速查，非處方依據。</p>
-<div class="meta np"><span>依據 <b>PMID 查證 2026-12-14</b>（Europe PMC 往返）、ARST1431 protocol、ESCP 2023</span><span>更新 <b>2026-12-15</b></span><span><a href="../">onco-tools 首頁</a></span></div>
+<div class="meta np"><span>依據 <b>PMID 查證 2026-12-14</b>（Europe PMC 往返）、ARST1431 protocol、ESCP 2023</span><span>更新 <b>2026-12-16</b></span><span><a href="../">onco-tools 首頁</a></span></div>
 </div></header>
 
 <section class="band"><div class="in top">
@@ -402,7 +402,7 @@ const REFS=[
  ['Hawkins 2018（ARST0531）','30091945','中風險前身'],['Oberoi 2023','37243336','ARST1431 前 12 週'],['Gupta 2024（ARST1431）','38936378','中風險結果、維持'],['Weigel 2016（ARST0431）','26503200','高風險 54 週'],
  ['Hibbitts 2019','31456361','融合狀態取代組織型（提案，非現行規則）'],['Bisogno 2018','29941280','IVA vs IVADo'],['Bisogno 2019','31562043','維持治療'],['Bisogno 2025','40053891','維持 10 年追蹤（摘要層級）'],
  ['Bisogno 2023','36848614','RMS2005 總結果'],['De Salvo 2024','38400828','RMS2005 A–H'],['Chisholm 2024（FaR-RMS）','38473359','FaR-RMS A–H、COG 中風險≈EpSSG 高風險'],
- ['ARST2032','NCT05304585','極低／低風險（試驗中）'],['ARST2031','NCT04994132','高風險（試驗中）'],['ARST0431','NCT00354744','高風險逐週表與 G-CSF 週次'],['Crist 2001（IRS-IV）','11408506','VAC＝VAI＝VIE：dactinomycin 缺藥時的替代證據'],['FaR-RMS','NCT04625907','EpSSG 現行試驗']];
+ ['ARST2032','NCT05304585','極低／低風險（試驗中）'],['ARST2031','NCT04994132','高風險（試驗中）'],['ARST0431','NCT00354744','高風險逐週表與 G-CSF 週次'],['Crist 2001（IRS-IV）','11408506','前 28 週 VAC／VAI／VIE 比較；之後皆接 VAC'],['Gupta 2012（IRS-IV 病人）','21761400','VIE 僅前 28 週；ifosfamide 上限 72 g/m²'],['FaR-RMS','NCT04625907','EpSSG 現行試驗']];
 const PRESETS=[
  {n:'膀胱／前列腺：三套分歧',v:{fus:'neg',his:'emb',site:'bp',size:'gt5',age:'6',n:'n0',m:'m0',irs:'3',myod:'wt'}},
  {n:'眼眶 CG III',v:{fus:'neg',his:'emb',site:'orbit',size:'le5',age:'4',n:'n0',m:'m0',irs:'3',myod:'wt'}},
@@ -461,10 +461,10 @@ function doses(){const w=parseFloat($('dw').value),h=parseFloat($('dh').value);
  markDoseRows()}
 function markDoseRows(){for(const r of document.querySelectorAll('#dosesb tr'))r.classList.toggle('on',HITS.includes(r.dataset.lane))}
 const SHORT=[
- ['非轉移型，需要三藥方案','VIE（vincristine＋ifosfamide＋etoposide）','IRS-IV 隨機試驗（Crist 2001，PMID 11408506，883 人）3 年 FFS：VAC 75%、VAI 77%、VIE 77%（P=.42）。唯一完全不含 dactinomycin 且有隨機等效證據的方案；代價是 ifosfamide 腎毒性、etoposide 次發性白血病，且為 1990 年代試驗。'],
+ ['非轉移型，需要三藥方案','VIE（vincristine＋ifosfamide＋etoposide）','IRS-IV 隨機試驗（Crist 2001，PMID 11408506，883 人）前 28 週比較三組，3 年 FFS：VAC 75%、VAI 77%、VIE 77%（P=.42，無顯著差異）。28 週後各組皆接 VAC（含 dactinomycin；Gupta 2012，PMID 21761400），所以不是全程無 dactinomycin 的證據。Ifosfamide 上限 72 g/m²（8 循環）。代價是 ifosfamide 腎毒性、etoposide 次發性白血病，且為 1990 年代試驗。'],
  ['COG 中風險（VAC/VI）','VI 循環本來就不含 dactinomycin','ARST0531 證實 VAC/VI 不劣於 VAC，dactinomycin 用量約少一半；「全部 VAC 改成 VI」未經試驗。'],
  ['低風險（VA、VAC→VA）','沒有有證據的替代','治癒主要靠 dactinomycin，拿掉只剩 vincristine；缺藥時應優先保留給這群病人。'],
- ['EpSSG（IVA、IVADo）','非轉移：A 換 E，即 VIE（IRS-IV）；轉移：無等效證據','VIE 等效證據只來自 IRS-IV 非轉移兒童，劑量照 IRS-IV、不照 EpSSG。轉移型只有 ARST0431 單臂歷史資料用過 VDC/IE（3 年 EFS 38%），不是等效證據。'],
+ ['EpSSG（IVA、IVADo）','非轉移：前 28 週可考慮 VIE（IRS-IV）；轉移：無證據','VIE 證據只來自 IRS-IV 非轉移兒童的前 28 週（之後原試驗接 VAC），劑量照 IRS-IV、不照 EpSSG。轉移型只有 ARST0431 單臂歷史資料用過 VDC/IE（3 年 EFS 38%），不是等效證據。'],
  ['Wilms 腫瘤','查不到有證據的替代','EE4A、DD4A 都以 vincristine＋dactinomycin 為骨幹。']];
 function det(id){const L=LANES.find(l=>l.id===id),D=DETAIL[id];if(!L||!D)return '';
  const sc=(LSCH[id]||[]).map(sch).join('');
@@ -504,13 +504,13 @@ function card(sys,r,labels,ver){
 let SUMG=[];
 const DACT=new Set(['VAC','VA','IVA','IVADo']);
 const SUB0='無有證據的替代；低風險治癒靠 dactinomycin，應優先申請專案進口。';
-const SUBV='IVA 期：非轉移可改 VIE（IRS-IV 中與 VAC 無顯著差異；劑量照 IRS-IV）。';
+const SUBV='IVA 期：非轉移可考慮 VIE（IRS-IV 前 28 週與 VAC 無顯著差異，之後原試驗接 VAC；劑量照 IRS-IV）。';
 const SUB={'cog-vlr':SUB0,'cog-lr':SUB0,'eu-a':SUB0,
- 'cog-ir':'VI 循環本來就不含 A。VAC 循環全改 VI 未經試驗；非轉移者可考慮 VIE（IRS-IV）。',
+ 'cog-ir':'VI 循環本來就不含 A。VAC 循環全改 VI 未經試驗；非轉移者可考慮 VIE（IRS-IV，僅前 28 週有證據）。',
  'cog-hr31':'VIE 證據只限非轉移；ARST0431 用過 VDC/IE（單臂歷史，非等效證據）。',
  'cog-hr0431':'只有 wk 38–44 的 VAC 區段含 A。',
  'eu-b':SUBV+'VA 期無直接證據，由團隊決定。','eu-c':SUBV+'VA 期無直接證據，由團隊決定。',
- 'eu-hr':SUBV+'維持期不含 A。','eu-g':'IVADo／IVA 期：非轉移可改 VIE（IRS-IV）。維持期不含 A。',
+ 'eu-hr':SUBV+'維持期不含 A。','eu-g':'IVADo／IVA 期：非轉移可考慮 VIE（IRS-IV，僅前 28 週有證據）。維持期不含 A。',
  'eu-h':'轉移型：VIE 無轉移病人證據；ARST0431 用過 VDC/IE（單臂歷史，非等效證據）。維持期不含 A。'};
 const WD='日一二三四五六';const SYSN=id=>(id.startsWith('cog')?'COG ':'EpSSG ');
 function wdate(w){const v=$('sd').value;if(!v)return '';const d=new Date(v+'T00:00');d.setDate(d.getDate()+(w-1)*7);const y=d.getFullYear()!==new Date(v+'T00:00').getFullYear()?d.getFullYear()+'/':'';return `${y}${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`}
